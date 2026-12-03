@@ -1,9 +1,41 @@
 {
-  "regle": "Chaque post préparé s'ajoute ici. Avant d'écrire, relire tout le journal : aucun sujet, accroche, exemple ou visuel ne doit revenir.",
-  "posts": [
-    {"semaine": "2026-12-07", "compte": "linkedin", "pilier": "Terrain", "sujet": "Le « repassez en janvier » : demander ce qui change, noter mot pour mot, revenir avec la raison", "accroche": "« Repassez en janvier. »", "visuel": null, "buffer": "6b11ef42f80adeaeb7cea16e"},
-    {"semaine": "2026-12-07", "compte": "linkedin", "pilier": "Dans kali", "sujet": "Le fichier de prospects périmé face aux ouvertures, reprises et nouveaux gérants repérés chaque nuit", "accroche": "Votre fichier ne sait pas qu'une boulangerie a ouvert cette semaine.", "visuel": "2026-12/fichier-boulangerie.png (vieux fichier barré, fiche boulangerie Aix ouverte il y a 6 jours)", "buffer": "6b11f30d229a54eca2fecf30"},
-    {"semaine": "2026-12-07", "compte": "linkedin", "pilier": "Dans kali", "sujet": "Une nuit de kali en vidéo : Sirene, BODACC, classement par chaleur, tournée prête à 7 h 30", "accroche": "23 h, vous fermez votre CRM.", "visuel": "2026-12/kali-nuit-paysage-blanc.mp4 (ligne de temps de nuit, fiches boulangerie Aix et café de la gare, tournée 3 arrêts)", "buffer": "6b11f894f33bd5fbb8445570"},
-    {"semaine": "2026-12-07", "compte": "youtube", "pilier": "Dans kali", "sujet": "Même vidéo de nuit, format Short", "accroche": "Prospecter les entreprises qui ont bougé cette nuit dans son secteur", "visuel": "2026-12/kali-nuit-vertical-blanc.mp4", "buffer": "6b11f89485b86586cc2c9a21"}
-  ]
+ "regle": "Chaque post préparé s'ajoute ici. Avant d'écrire, relire tout le journal : aucun sujet, accroche, exemple ou visuel ne doit revenir.",
+ "posts": [
+  {
+   "semaine": "2026-12-07",
+   "compte": "linkedin",
+   "pilier": "Terrain",
+   "sujet": "Le « repassez en janvier » : demander ce qui change, noter mot pour mot, revenir avec la raison",
+   "accroche": "« Repassez en janvier. »",
+   "visuel": "2026-12/janvier-repassez.png (humour : agenda de janvier rempli de post-it « repassez en janvier », 0 rendez-vous confirmé)",
+   "buffer": "6b11ef42f80adeaeb7cea16e"
+  },
+  {
+   "semaine": "2026-12-07",
+   "compte": "linkedin",
+   "pilier": "Dans kali",
+   "sujet": "Le fichier de prospects périmé face aux ouvertures, reprises et nouveaux gérants repérés chaque nuit",
+   "accroche": "Votre fichier ne sait pas qu'une boulangerie a ouvert cette semaine.",
+   "visuel": "2026-12/fichier-boulangerie.png (vieux fichier barré, fiche boulangerie Aix ouverte il y a 6 jours)",
+   "buffer": "6b11f30d229a54eca2fecf30"
+  },
+  {
+   "semaine": "2026-12-07",
+   "compte": "linkedin",
+   "pilier": "Dans kali",
+   "sujet": "Une nuit de kali en vidéo : Sirene, BODACC, classement par chaleur, tournée prête à 7 h 30",
+   "accroche": "23 h, vous fermez votre CRM.",
+   "visuel": "2026-12/kali-nuit-paysage-blanc.mp4 (ligne de temps de nuit, fiches boulangerie Aix et café de la gare, tournée 3 arrêts)",
+   "buffer": "6b11f894f33bd5fbb8445570"
+  },
+  {
+   "semaine": "2026-12-07",
+   "compte": "youtube",
+   "pilier": "Dans kali",
+   "sujet": "Même vidéo de nuit, format Short",
+   "accroche": "Prospecter les entreprises qui ont bougé cette nuit dans son secteur",
+   "visuel": "2026-12/kali-nuit-vertical-blanc.mp4",
+   "buffer": "6b11f89485b86586cc2c9a21"
+  }
+ ]
 }
