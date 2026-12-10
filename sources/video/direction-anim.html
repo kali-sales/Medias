@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo « 6 354 sociétés ont changé de direction » (Short, 1080 × 1920). Rendue image par image : render(t). -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFFFFF;color:#0B0B0B;font-family:G}
+#grille{position:absolute;inset:0;background-image:radial-gradient(#E5E5E5 2px,transparent 2.5px);background-size:54px 54px;opacity:.6}
+#cap{position:absolute;left:70px;right:70px;top:1470px;text-align:center;font:700 62px/1.2 J;letter-spacing:-.01em}
+#cap>span{display:inline-block;margin:0 .13em;position:relative}
+#cap u{position:absolute;left:0;bottom:-.08em;height:.12em;border-radius:.06em;background:#FFC24B}
+.pan{position:absolute;left:50%;width:900px;opacity:0}
+#compteur{top:470px;text-align:center}
+#compteur .n{font:800 300px/1 J;letter-spacing:-.04em;color:#FF6B2C;font-variant-numeric:tabular-nums}
+#compteur .lb{font:700 60px/1.15 J;margin-top:24px}
+#compteur .d{font:500 34px G;color:#626262;margin-top:16px}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:32px;padding:40px;box-shadow:0 24px 60px rgba(11,11,11,.10)}
+#barres{top:420px}
+.lab{display:flex;justify-content:space-between;font:500 28px G;color:#626262;margin-bottom:26px}
+.lab b{color:#0B0B0B}
+.l{display:grid;grid-template-columns:350px 1fr 96px;align-items:center;gap:18px;height:92px}
+.l span{font:500 34px G}.l i{display:block;height:28px;border-radius:4px;background:#0B0B0B;transform-origin:left center}
+.l b{font:700 36px G;text-align:right;font-variant-numeric:tabular-nums}
+#fiche{top:440px}
+.hd{display:flex;align-items:center;gap:24px}
+.ic{width:104px;height:104px;border-radius:50%;background:#F2F2F2;display:grid;place-items:center;flex:none}
+.ic svg{width:48px;height:48px}
+.t1{font:700 44px/1.15 J}.t2{font:500 30px G;color:#626262;margin-top:6px}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.chips b,.chips span{font:700 30px G;border-radius:16px;padding:14px 22px}
+.chips b{background:#0B0B0B;color:#fff}.chips span{background:#F2F2F2;font-weight:500}
+.note{display:flex;align-items:center;justify-content:space-between;margin-top:34px;padding:26px 30px;border-radius:22px;background:#F7F7F7}
+.note .k{font:500 30px G;color:#626262}
+.note .v{display:flex;align-items:center;gap:10px;font:800 64px J;font-variant-numeric:tabular-nums}
+.note svg{width:56px;height:56px}
+.raisons{margin-top:26px;border-top:2px solid #F2F2F2;padding-top:24px}
+.raisons div{display:flex;align-items:center;gap:16px;font:500 30px/1.3 G;color:#404040;margin-top:14px;opacity:0}
+.raisons i{width:16px;height:16px;border-radius:50%;background:#FF6B2C;flex:none}
+#rideau{position:absolute;inset:0;background:#fff;clip-path:circle(0px at 50% 50%)}
+#logo{position:absolute;left:50%;top:44%;width:820px;transform:translate(-50%,-50%);opacity:0}
+#logo svg{width:100%;height:auto;display:block}
+#cta{position:absolute;left:0;right:0;top:calc(44% + 160px);text-align:center;opacity:0}
+#cta .a{font:700 54px J;position:relative;display:inline-block}
+#cta .a u{position:absolute;left:0;bottom:-.06em;height:.12em;border-radius:.06em;background:#FFC24B}
+#cta .b{font:500 36px G;color:#626262;margin-top:20px}
+</style></head><body>
+<div id="grille"></div>
+<div class="pan" id="compteur"><div class="n" id="nb">0</div><div class="lb">sociétés ont changé<br>de direction</div><div class="d">du 2 au 8 décembre · France métropolitaine</div></div>
+<div class="pan card" id="barres"><div class="lab"><b>Où ça a le plus bougé</b><span>sociétés</span></div><div id="lignes"></div></div>
+<div class="pan card" id="fiche">
+ <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h12v9H2z"/><path d="M14 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+  <div><div class="t1">Transport routier, 18 salariés</div><div class="t2">Lyon 7e · BODACC, il y a 3 jours</div></div></div>
+ <div class="chips"><b>Changement de direction</b><span>À appeler cette semaine</span></div>
+ <div class="note"><span class="k">Note de la fiche</span><span class="v"><svg viewBox="0 0 24 24"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24B"/><stop offset="1" stop-color="#FF6B2C"/></linearGradient></defs><path fill="url(#fg)" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><span id="note">46</span></span></div>
+ <div class="raisons"><div><i></i>Direction changée, annonce du 5 décembre</div><div><i></i>Source : BODACC (DILA)</div></div>
+</div>
+<div id="rideau"><div id="logo"></div><div id="cta"><div class="a">Demander une <span style="position:relative">démo<u id="ctau"></u></span></div><div class="b">kali-sales.fr</div></div></div>
+<div id="cap"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, oc=x=>1-Math.pow(1-x,3);
+const prog=(t,a,d)=>cl((t-a)/d);
+const back=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const D=[["Paris",690],["Hauts-de-Seine",275],["Rhône",228],["Bouches-du-Rhône",217],["Nord",192],["Moselle",183]];
+document.getElementById('lignes').innerHTML=D.map(([n,v],i)=>`<div class="l" id="l${i}"><span>${n}</span><i style="width:${(v/690*100).toFixed(1)}%"></i><b>${v}</b></div>`).join('');
+fetch('logo.svg').then(r=>r.text()).then(s=>document.getElementById('logo').innerHTML=s);
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+// Sous-titres : le mot entre * est souligné en ambre.
+const CAPS=[
+ [0.15,3.0,"En sept jours, *6 354* sociétés."],
+ [3.4,5.9,"Paris en tête, de *loin*."],
+ [6.1,8.5,"Six départements au-dessus de *180*."],
+ [8.8,11.3,"Dans kali, la note *monte*."],
+ [11.5,14.1,"La raison est écrite et *datée*."],
+ [14.3,16.6,"Appelez avant les *autres*."]
+];
+function setCap(t){
+ let html='';
+ for(const [a,b,txt] of CAPS){
+  if(t<a||t>b+.3) continue;
+  const ws=txt.replace('6 354','6 354').split(' '), out=cl((t-b)/.3);
+  html=ws.map((w,i)=>{
+   const p=oc(prog(t,a+i*.1,.26)), key=w.includes('*'), word=w.replace(/\*/g,'');
+   const m=word.match(/^(.*?)([.,]?)$/);
+   const u=key?`<u style="width:${100*oc(prog(t,a+ws.length*.1+.08,.4))}%"></u>`:'';
+   return `<span style="opacity:${p*(1-out)};transform:translateY(${(1-p)*20-out*10}px);filter:blur(${(1-p)*6}px)"><span style="position:relative">${m[1]}${u}</span>${m[2]}</span>`;
+  }).join(' ');
+ }
+ document.getElementById('cap').innerHTML=html;
+}
+function pan(id,a,b,mode){
+ const el=document.getElementById(id), pin=oc(prog(t0,a,.6)), pout=io(prog(t0,b-.45,.45)), on=pin*(1-pout);
+ el.style.opacity=on;
+ // entrée : monte et se redresse ; sortie : s'enfonce et rétrécit
+ el.style.transform=`translate(-50%, ${(1-pin)*120 - pout*0}px) scale(${(0.9+0.1*pin)*(1-0.12*pout)}) rotateX(${(1-pin)*18}deg)`;
+ el.style.filter=`blur(${(1-pin)*10+pout*12}px)`;
+}
+let t0=0;
+function render(t){
+ t0=t;
+ document.getElementById('grille').style.backgroundPosition=`0 ${-t*14}px`;
+ // le compteur
+ pan('compteur',0,3.3);
+ const c=io(prog(t,0.1,1.6)); document.getElementById('nb').textContent=fmt(Math.round(6354*c));
+ document.getElementById('compteur').style.opacity=t<0.1?1:document.getElementById('compteur').style.opacity;
+ if(t<0.6) document.getElementById('compteur').style.opacity=1, document.getElementById('compteur').style.transform='translate(-50%,0) scale(1)', document.getElementById('compteur').style.filter='none';
+ // les barres
+ pan('barres',3.3,8.7);
+ D.forEach((d,i)=>{const g=back(prog(t,3.6+i*.32,.55)), r=document.getElementById('l'+i);
+  r.querySelector('i').style.transform=`scaleX(${Math.max(0,g)})`;
+  r.style.opacity=oc(prog(t,3.5+i*.32,.3));
+  r.querySelector('b').textContent=Math.round(d[1]*cl(g));});
+ // la fiche
+ pan('fiche',8.7,16.8);
+ const nt=io(prog(t,9.6,1.2)); document.getElementById('note').textContent=Math.round(46+(74-46)*nt);
+ document.querySelector('.note').style.background=nt>.5?'#FFF3EC':'#F7F7F7';
+ document.querySelectorAll('.raisons div').forEach((r,i)=>{const p=oc(prog(t,11.6+i*.45,.4));r.style.opacity=p;r.style.transform=`translateX(${(1-p)*30}px)`;});
+ // la fin : un cercle blanc s'ouvre depuis la flamme et porte le logo
+ const ri=io(prog(t,16.7,.8));
+ document.getElementById('rideau').style.clipPath=`circle(${ri*1400}px at 85% 40%)`;
+ const lg=oc(prog(t,17.3,.6)); const L=document.getElementById('logo');
+ L.style.opacity=lg; L.style.transform=`translate(-50%,-50%) scale(${.96+.04*lg})`;
+ const ct=oc(prog(t,17.9,.6)), C=document.getElementById('cta'); C.style.opacity=ct; C.style.transform=`translateY(${(1-ct)*24}px)`;
+ document.getElementById('ctau').style.width=100*oc(prog(t,18.4,.5))+'%';
+ setCap(t);
+}
+window.render=render;
+</script>
+</body></html>

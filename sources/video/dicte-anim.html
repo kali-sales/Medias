@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo « Deux phrases sur le parking » : le compte rendu dicté. Paysage 1920 × 1080 ; vertical avec body.v.
+     Rendue image par image : render(t). Exemple fictif, aucune vraie entreprise. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:#FFFFFF;color:#0B0B0B;font-family:G}
+body{--W:1920px;--H:1080px;--cx:50%;--cy:410px;--cardW:1180px;--u:1.3;--capY:860px;--cap:52px}
+body.v{--W:1080px;--H:1920px;--cy:820px;--cardW:960px;--u:1.32;--capY:1480px;--cap:60px}
+#bande{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(#FAFAFA,#FAFAFA);clip-path:inset(0 0 100% 0)}
+.sc{position:absolute;left:var(--cx);top:var(--cy);width:var(--cardW);transform:translate(-50%,-50%);opacity:0}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:calc(28px*var(--u));padding:calc(34px*var(--u));box-shadow:0 24px 60px rgba(11,11,11,.10)}
+/* 1. l'heure et la journée */
+#s1{text-align:center}
+#heure{font:800 calc(220px*var(--u))/1 J;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#jour{display:flex;justify-content:center;gap:calc(14px*var(--u));margin-top:calc(34px*var(--u))}
+#jour i{width:calc(84px*var(--u));height:calc(84px*var(--u));border-radius:50%;background:#F2F2F2;display:grid;place-items:center;font:700 calc(30px*var(--u)) G;font-style:normal;color:#626262}
+#jour i.ok{background:#0B0B0B;color:#fff}
+/* 2. les fiches sans compte rendu */
+.mini{display:flex;align-items:center;gap:calc(18px*var(--u));padding:calc(20px*var(--u)) calc(24px*var(--u));border-radius:calc(20px*var(--u));background:#fff;border:1px solid #E5E5E5;box-shadow:0 12px 30px rgba(11,11,11,.07)}
+.mini + .mini{margin-top:calc(16px*var(--u))}
+.mini .ic{width:calc(64px*var(--u));height:calc(64px*var(--u));border-radius:50%;background:#F2F2F2;display:grid;place-items:center;flex:none}
+.mini .ic svg{width:46%;height:46%}
+.mini .n{flex:1;font:700 calc(30px*var(--u))/1.2 J}.mini .n small{display:block;font:500 calc(22px*var(--u)) G;color:#626262}
+.mini .etat{font:700 calc(22px*var(--u)) G;border-radius:12px;padding:10px 16px;background:#F2F2F2;color:#626262;white-space:nowrap}
+.mini .etat.fait{background:#0B0B0B;color:#fff}
+/* 3. la dictée */
+.lab{display:flex;justify-content:space-between;align-items:center;font:500 calc(24px*var(--u)) G;color:#626262}
+.lab b{color:#0B0B0B;font:700 calc(28px*var(--u)) J}
+#micro{display:flex;align-items:center;gap:calc(26px*var(--u));margin-top:calc(26px*var(--u))}
+#rond{width:calc(110px*var(--u));height:calc(110px*var(--u));border-radius:50%;background:#FF6B2C;display:grid;place-items:center;flex:none;position:relative}
+#rond svg{width:44%;height:44%}
+#halo{position:absolute;inset:0;border-radius:50%;border:4px solid #FF6B2C}
+#onde{display:flex;align-items:center;gap:calc(7px*var(--u));height:calc(110px*var(--u));flex:1}
+#onde b{flex:1;max-width:12px;border-radius:6px;background:#0B0B0B}
+#texte{margin-top:calc(26px*var(--u));font:500 calc(32px*var(--u))/1.4 G;color:#0B0B0B;min-height:calc(140px*var(--u))}
+#texte .c{display:inline-block;width:3px;height:1em;background:#FF6B2C;vertical-align:-.12em;margin-left:2px}
+/* 4. le compte rendu */
+#cr h3{font:700 calc(34px*var(--u)) J;margin-top:calc(14px*var(--u))}
+#cr p{font:500 calc(29px*var(--u))/1.45 G;color:#404040;margin-top:calc(12px*var(--u))}
+.suite{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:calc(26px*var(--u));padding:calc(20px*var(--u)) calc(24px*var(--u));border-radius:calc(18px*var(--u));background:#FFF3EC}
+.suite span{font:700 calc(27px*var(--u)) G}
+.suite small{display:block;font:500 calc(21px*var(--u)) G;color:#626262;margin-bottom:4px}
+#valider{font:700 calc(26px*var(--u)) G;background:#0B0B0B;color:#fff;border-radius:14px;padding:calc(16px*var(--u)) calc(26px*var(--u));display:flex;align-items:center;gap:10px;white-space:nowrap}
+#valider svg{width:0;height:1em;transition:none}
+/* 5. les relances du jour */
+#jourR{font:800 calc(44px*var(--u)) J;margin-top:6px}
+.rel{display:flex;align-items:center;gap:calc(18px*var(--u));margin-top:calc(16px*var(--u));padding:calc(18px*var(--u)) calc(22px*var(--u));border-radius:calc(18px*var(--u));background:#F7F7F7}
+.rel .n{flex:1;font:700 calc(28px*var(--u))/1.2 J}.rel .n small{display:block;font:500 calc(21px*var(--u)) G;color:#626262}
+.rel .h{font:700 calc(24px*var(--u)) G;color:#626262}
+.rel.neuf{background:#FFF3EC}
+#cap{position:absolute;left:6%;right:6%;top:var(--capY);text-align:center;font:700 var(--cap)/1.2 J;letter-spacing:-.01em}
+#cap>span{display:inline-block;margin:0 .13em;position:relative}
+#cap u{position:absolute;left:0;bottom:-.08em;height:.12em;border-radius:.06em;background:#FFC24B}
+#fin{position:absolute;inset:0;background:#fff;transform:translateY(100%)}
+#logo{position:absolute;left:50%;top:42%;width:calc(800px*var(--u));transform:translate(-50%,-50%);opacity:0}
+body.v #logo{width:820px;top:44%}
+#logo svg{width:100%;height:auto;display:block}
+#cta{position:absolute;left:0;right:0;top:calc(42% + 130px);text-align:center;opacity:0}
+body.v #cta{top:calc(44% + 160px)}
+#cta .a{font:700 calc(48px*var(--u)) J;position:relative;display:inline-block}
+#cta .a u{position:absolute;left:0;bottom:-.06em;height:.12em;border-radius:.06em;background:#FFC24B}
+#cta .b{font:500 calc(30px*var(--u)) G;color:#626262;margin-top:18px}
+</style></head><body>
+<div class="sc" id="s1"><div id="heure">18:40</div><div id="jour"></div></div>
+<div class="sc" id="s2"></div>
+<div class="sc card" id="s3"><div class="lab"><b>Dicter le compte rendu</b><span>Garage · Nantes</span></div>
+ <div id="micro"><div id="rond"><div id="halo"></div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div id="onde"></div></div>
+ <div id="texte"></div></div>
+<div class="sc card" id="s4"><div class="lab"><b>Compte rendu</b><span>mis au propre par kali</span></div><div id="cr">
+ <h3>Garage, trois mécaniciens</h3>
+ <p>Le fournisseur actuel est sous contrat jusqu'à fin février. Le gérant accepte d'en reparler avant l'échéance.</p></div>
+ <div class="suite"><div><small>Suite proposée</small><span>Relance le lundi 1er février</span></div><div id="valider"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span id="vt">Valider</span></div></div></div>
+<div class="sc card" id="s5"><div class="lab"><span>Vos relances du jour</span><span>3</span></div><div class="date" id="jourR">Lundi 1er février</div>
+ <div class="rel"><div class="n">Imprimerie<small>Rezé · devis envoyé</small></div><div class="h">9 h</div></div>
+ <div class="rel neuf" id="relN"><div class="n">Garage, trois mécaniciens<small>Nantes · contrat jusqu'à fin février</small></div><div class="h">10 h</div></div>
+ <div class="rel"><div class="n">Cabinet de kinésithérapie<small>Saint-Herblain · à rappeler</small></div><div class="h">14 h</div></div></div>
+<div id="fin"><div id="logo"></div><div id="cta"><div class="a">Demander une <span style="position:relative">démo<u id="ctau"></u></span></div><div class="b">kali-sales.fr</div></div></div>
+<div id="cap"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, oc=x=>1-Math.pow(1-x,3);
+const prog=(t,a,d)=>cl((t-a)/d);
+const ICS={g:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-6h10v6"/>',p:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',k:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICS[k]+'</svg>';
+document.getElementById('jour').innerHTML=[1,2,3,4,5,6,7].map(i=>`<i id="j${i}">${i}</i>`).join('');
+document.getElementById('s2').innerHTML=[['g','Garage','Nantes · 17 h 55'],['p','Imprimerie','Rezé · 16 h 30'],['k','Cabinet de kinésithérapie','Saint-Herblain · 15 h 10']].map((r,i)=>`<div class="mini" id="m${i}"><div class="ic">${svg(r[0])}</div><div class="n">${r[1]}<small>${r[2]}</small></div><div class="etat" id="e${i}">Compte rendu à faire</div></div>`).join('');
+document.getElementById('onde').innerHTML=Array.from({length:28},()=>'<b></b>').join('');
+fetch('logo.svg').then(r=>r.text()).then(s=>document.getElementById('logo').innerHTML=s);
+const DICTE="«\u00a0Garage, trois mécaniciens. Fournisseur sous contrat jusqu'à fin février, on en reparle avant.\u00a0»";
+const CAPS=[
+ [0.2,3.0,"18 h 40, sept visites dans la *journée*."],
+ [3.3,6.2,"Les notes sont restées dans votre *tête*."],
+ [6.5,10.2,"Vous dictez deux phrases en *sortant*."],
+ [10.5,13.9,"kali met le compte rendu au *propre*."],
+ [14.2,17.4,"Vous validez : la relance arrive le jour *dit*."],
+ [17.7,19.9,"Deux phrases, pas une soirée de *saisie*."]
+];
+function setCap(t){
+ let html='';
+ for(const [a,b,txt] of CAPS){
+  if(t<a||t>b+.3) continue;
+  const ws=txt.split(' '), out=cl((t-b)/.3);
+  html=ws.map((w,i)=>{
+   const p=oc(prog(t,a+i*.1,.26)), key=w.includes('*'), word=w.replace(/\*/g,''), m=word.match(/^(.*?)([.,:]?)$/);
+   const u=key?`<u style="width:${100*oc(prog(t,a+ws.length*.1+.08,.4))}%"></u>`:'';
+   return `<span style="opacity:${p*(1-out)};transform:translateY(${(1-p)*20-out*10}px);filter:blur(${(1-p)*6}px)"><span style="position:relative">${m[1]}${u}</span>${m[2]}</span>`;
+  }).join(' ');
+ }
+ document.getElementById('cap').innerHTML=html;
+}
+// Les plans glissent vers le haut, comme une page qu'on fait défiler.
+function plan(id,t,a,b){
+ const el=document.getElementById(id), pin=io(prog(t,a,.6)), pout=io(prog(t,b-.5,.5));
+ el.style.opacity=pin*(1-pout);
+ el.style.transform=`translate(-50%, calc(-50% + ${(1-pin)*160 - pout*160}px)) scale(${1-.04*(1-pin)-.04*pout})`;
+}
+function render(t){
+ const v=document.body.classList.contains('v');
+ // 1. l'heure et les sept visites cochées
+ plan('s1',t,-1,3.3);
+ const mn=Math.round(io(prog(t,0,1.4))*40); document.getElementById('heure').textContent='18:'+String(mn).padStart(2,'0');
+ for(let i=1;i<=7;i++){const p=prog(t,0.4+i*.2,.2), el=document.getElementById('j'+i); el.className=p>0?'ok':''; el.style.transform=`scale(${1+.18*Math.sin(Math.PI*p)})`;}
+ // 2. trois fiches sans compte rendu, qui reviennent « faites » à la fin
+ const s2=document.getElementById('s2');
+ const a2=io(prog(t,3.2,.6)), b2=io(prog(t,6.0,.5)), c2=io(prog(t,17.6,.6)), d2=io(prog(t,19.6,.4));
+ s2.style.opacity=(a2*(1-b2))+(c2*(1-d2));
+ s2.style.transform=`translate(-50%, calc(-50% + ${(1-a2)*160 - b2*160 + (t>17?(1-c2)*160:0)}px))`;
+ [0,1,2].forEach(i=>{const m=document.getElementById('m'+i), q=oc(prog(t,3.3+i*.18,.4)); m.style.transform=t<17?`translateX(${(1-q)*60}px)`:`translateX(${(1-oc(prog(t,17.7+i*.18,.4)))*60}px)`;
+  const e=document.getElementById('e'+i), f=t>18.1+i*.25; e.textContent=f?'Compte rendu fait':'Compte rendu à faire'; e.className='etat'+(f?' fait':'');});
+ // 3. la dictée : onde, halo, texte qui s'écrit
+ plan('s3',t,6.3,10.6);
+ const parle=t>6.9&&t<9.9;
+ document.querySelectorAll('#onde b').forEach((b,i)=>{const h=parle?(.25+.75*Math.abs(Math.sin(t*7.3+i*.9)*Math.sin(t*3.1+i*.37))):.12; b.style.height=(h*100)+'%';});
+ const hp=(t*1.4)%1; const ha=document.getElementById('halo'); ha.style.transform=`scale(${1+.6*hp})`; ha.style.opacity=parle?(1-hp):0;
+ const nch=Math.round(DICTE.length*cl((t-7.0)/2.8)); document.getElementById('texte').innerHTML=DICTE.slice(0,nch)+(t>6.9&&t<10.2?'<span class="c"></span>':'');
+ // 4. le compte rendu au propre, puis « Valider »
+ plan('s4',t,10.4,17.6);
+ const cr=document.getElementById('cr'); cr.style.filter=`blur(${(1-oc(prog(t,10.6,.8)))*10}px)`; cr.style.opacity=oc(prog(t,10.6,.8));
+ const presse=prog(t,15.0,.25), ok=t>15.25;
+ const vb=document.getElementById('valider'); vb.style.transform=`scale(${1-.08*Math.sin(Math.PI*presse)})`; vb.style.background=ok?'#FF6B2C':'#0B0B0B';
+ vb.querySelector('svg').style.width=ok?'1em':'0'; document.getElementById('vt').textContent=ok?'Validée':'Valider';
+ // 5. la relance arrive dans la liste du jour
+ plan('s5',t,15.9,17.7);
+ const rn=document.getElementById('relN'), r=oc(prog(t,16.3,.6)); rn.style.transform=`translateX(${(1-r)*120}px)`; rn.style.opacity=r;
+ // fond : une bande qui suit le rythme des plans
+ // la fin : un panneau blanc monte et porte le logo
+ const f=io(prog(t,19.8,.7)); document.getElementById('fin').style.transform=`translateY(${(1-f)*100}%)`;
+ const lg=oc(prog(t,20.3,.6)), L=document.getElementById('logo'); L.style.opacity=lg; L.style.transform=`translate(-50%,-50%) scale(${.96+.04*lg})`;
+ const ct=oc(prog(t,20.9,.6)), C=document.getElementById('cta'); C.style.opacity=ct; C.style.transform=`translateY(${(1-ct)*22}px)`;
+ document.getElementById('ctau').style.width=100*oc(prog(t,21.4,.5))+'%';
+ setCap(t);
+}
+window.render=render;
+</script>
+</body></html>

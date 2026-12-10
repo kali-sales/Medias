@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#fff;color:#0B0B0B;font-family:G;padding:76px 72px 64px;display:flex;flex-direction:column;overflow:hidden}
+h1{font:800 70px/1.08 J;letter-spacing:-.02em}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em u{position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:.06em;background:#FFC24B}
+.sous{font:500 29px/1.35 G;color:#626262;margin-top:20px}
+.scene{position:relative;margin-top:40px;height:780px}
+.facade{position:absolute;inset:0 0 0 0;border-radius:28px;background:#F7F7F7;overflow:hidden}
+.facade svg{position:absolute;inset:0;width:100%;height:100%}
+.fiche{position:absolute;left:28px;bottom:28px;width:520px;background:#fff;border:1px solid #E5E5E5;border-radius:24px;padding:26px 28px;box-shadow:0 24px 60px rgba(11,11,11,.12)}
+.fiche .hd{display:flex;align-items:center;gap:16px}
+.fiche .ic{width:62px;height:62px;border-radius:50%;background:#F2F2F2;display:grid;place-items:center;flex:none}
+.fiche .ic svg{width:28px;height:28px}
+.fiche .t1{font:700 28px/1.15 J}.fiche .t2{font:500 20px G;color:#626262;margin-top:4px}
+.fiche .code{margin-top:18px;padding:14px 16px;border-radius:14px;background:#F7F7F7;font:500 20px/1.35 G;color:#404040}
+.fiche .code b{display:block;font:700 24px G;color:#0B0B0B;margin-top:2px}
+.tampon{position:absolute;right:34px;bottom:46px;transform:rotate(-6deg);border:4px solid #FF6B2C;color:#FF6B2C;border-radius:16px;padding:12px 20px;font:800 30px/1.1 J;text-align:center;background:rgba(255,255,255,.92)}
+.tampon small{display:block;font:700 19px G;margin-top:4px}
+.pied{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}
+.logo{height:50px;width:auto}.pied span{font:500 24px G;color:#626262}
+</style></head><body>
+<h1>Le code dit «&nbsp;siège social&nbsp;»<span style="margin-left:-.12em">.</span> La porte dit <em>autre chose<u></u></em><span style="margin-left:-.12em">.</span></h1>
+<p class="sous">Ce que nos vérifications, fiche par fiche, ont trouvé.</p>
+<div class="scene">
+ <div class="facade">
+  <svg viewBox="0 0 936 780" aria-hidden="true">
+   <rect x="60" y="40" width="816" height="710" rx="10" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+   <rect x="60" y="40" width="816" height="90" rx="10" fill="#0B0B0B"/>
+   <text x="468" y="100" text-anchor="middle" font-family="J" font-weight="800" font-size="38" letter-spacing="6" fill="#FFFFFF">SALLE DE SPORT</text>
+   <rect x="96" y="166" width="430" height="330" rx="8" fill="#F2F2F2" stroke="#D6D6D6" stroke-width="3"/>
+   <!-- banc et barre -->
+   <g stroke="#0B0B0B" stroke-linecap="round" fill="none">
+    <path d="M150 400 H330" stroke-width="16"/><path d="M180 400 V450 M300 400 V450" stroke-width="8"/>
+    <path d="M300 400 L330 340" stroke-width="10"/>
+    <path d="M300 300 V330 M180 300 V330" stroke-width="6" stroke="#626262"/>
+    <path d="M130 300 H350" stroke-width="7"/>
+   </g>
+   <g fill="#FF6B2C"><rect x="112" y="266" width="20" height="68" rx="5"/><rect x="138" y="274" width="14" height="52" rx="4"/>
+    <rect x="348" y="266" width="20" height="68" rx="5"/><rect x="328" y="274" width="14" height="52" rx="4"/></g>
+   <!-- haltères au sol -->
+   <g fill="#0B0B0B"><rect x="380" y="452" width="16" height="30" rx="4"/><rect x="426" y="452" width="16" height="30" rx="4"/></g>
+   <path d="M396 467 H426" stroke="#0B0B0B" stroke-width="6"/>
+   <!-- kettlebell -->
+   <path d="M460 438 a20 20 0 1 1 40 0" fill="none" stroke="#FFC24B" stroke-width="9"/>
+   <circle cx="480" cy="460" r="27" fill="#FFC24B"/>
+   <!-- porte -->
+   <rect x="560" y="166" width="190" height="584" rx="6" fill="#F2F2F2" stroke="#D6D6D6" stroke-width="3"/>
+   <rect x="578" y="186" width="154" height="320" rx="4" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/>
+   <rect x="716" y="440" width="10" height="70" rx="5" fill="#0B0B0B"/>
+   <g fill="#ADADAD"><rect x="600" y="216" width="110" height="10" rx="5"/><rect x="600" y="238" width="86" height="10" rx="5"/><rect x="600" y="260" width="98" height="10" rx="5"/></g>
+   <circle cx="655" cy="400" r="46" fill="#FFF3EC" stroke="#FF6B2C" stroke-width="5"/>
+   <path d="M609 400 H701 M655 354 V446" stroke="#FF6B2C" stroke-width="3"/>
+   <!-- plaque -->
+   <rect x="772" y="236" width="86" height="118" rx="8" fill="#E5E5E5" stroke="#ADADAD" stroke-width="2"/>
+   <circle cx="782" cy="246" r="3" fill="#ADADAD"/><circle cx="848" cy="246" r="3" fill="#ADADAD"/>
+   <circle cx="782" cy="344" r="3" fill="#ADADAD"/><circle cx="848" cy="344" r="3" fill="#ADADAD"/>
+   <text x="815" y="286" text-anchor="middle" font-family="G" font-weight="700" font-size="16" fill="#404040">SIÈGE</text>
+   <text x="815" y="308" text-anchor="middle" font-family="G" font-weight="700" font-size="16" fill="#404040">SOCIAL</text>
+   <text x="815" y="330" text-anchor="middle" font-family="G" font-weight="500" font-size="13" fill="#626262">70.10Z</text>
+   <rect x="0" y="750" width="936" height="30" fill="#E5E5E5"/>
+  </svg>
+ </div>
+ <div class="fiche">
+  <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+   <div><div class="t1">Entreprise, 12 salariés</div><div class="t2">Fiche proposée comme cible B2B</div></div></div>
+  <div class="code">Activité déclarée au registre<b>Activités des sièges sociaux</b></div>
+ </div>
+ <div class="tampon">Sortie des cibles<small>le 7 décembre</small></div>
+</div>
+<div class="pied">{{LOGO}}<span>kali-sales.fr</span></div>
+</body></html>

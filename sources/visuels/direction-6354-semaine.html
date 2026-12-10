@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#fff;color:#0B0B0B;font-family:G;padding:76px 72px 64px;display:flex;flex-direction:column;overflow:hidden}
+.sur{font:700 26px G;color:#626262;letter-spacing:.01em}
+.chiffre{font:800 210px/1 J;letter-spacing:-.04em;color:#FF6B2C;margin-top:18px;font-variant-numeric:tabular-nums}
+h1{font:800 58px/1.1 J;letter-spacing:-.02em;margin-top:14px}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em u{position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:.06em;background:#FFC24B}
+.carte{margin-top:44px;border:1px solid #E5E5E5;border-radius:28px;padding:30px 32px 28px;box-shadow:0 24px 60px rgba(11,11,11,.08)}
+.carte .lab{display:flex;justify-content:space-between;font:500 21px G;color:#626262;margin-bottom:20px}
+.carte .lab b{color:#0B0B0B;font-weight:700}
+.l{display:grid;grid-template-columns:250px 1fr 70px;align-items:center;gap:18px;height:62px}
+.l + .l{margin-top:6px}
+.l span{font:500 25px G}
+.l i{display:block;height:22px;border-radius:4px;background:#0B0B0B}
+.l b{font:700 26px G;text-align:right;font-variant-numeric:tabular-nums}
+.aussi{margin-top:26px;display:flex;gap:14px;align-items:baseline;font:500 24px/1.35 G;color:#404040}
+.aussi b{font:800 34px J;color:#0B0B0B}
+.pied{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.logo{height:46px;width:auto;flex:none}.pied span{font:500 19px/1.35 G;color:#626262;text-align:right}
+</style></head><body>
+<p class="sur">Du 2 au 8 décembre 2026, France métropolitaine</p>
+<div class="chiffre">6&#8239;354</div>
+<h1>sociétés ont changé de direction <em>en sept jours<u></u></em><span style="margin-left:-.1em">.</span></h1>
+<div class="carte">
+ <div class="lab"><b>Les départements où ça a le plus bougé</b><span>sociétés</span></div>
+ <div id="barres"></div>
+</div>
+<p class="aussi"><b>751</b><span>ventes et cessions de fonds publiées la même semaine.</span></p>
+<div class="pied">{{LOGO}}<span>Source : BODACC (DILA), annonces de changement<br>de direction lues par le catalogue kali, par société.</span></div>
+<script>
+const D=[["Paris",690],["Hauts-de-Seine",275],["Rhône",228],["Bouches-du-Rhône",217],["Nord",192],["Moselle",183]];
+const max=D[0][1];
+document.getElementById('barres').innerHTML=D.map(([n,v])=>`<div class="l"><span>${n}</span><i style="width:${(v/max*100).toFixed(1)}%"></i><b>${v}</b></div>`).join('');
+</script>
+</body></html>
