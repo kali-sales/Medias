@@ -36,6 +36,51 @@
    "accroche": "Prospecter les entreprises qui ont bougé cette nuit dans son secteur",
    "visuel": "2026-12/kali-nuit-vertical-blanc.mp4",
    "buffer": "6b11f89485b86586cc2c9a21"
+  },
+  {
+   "semaine": "2026-12-14",
+   "compte": "linkedin",
+   "pilier": "Les coulisses",
+   "sujet": "Nos vérifications fiche par fiche : des entreprises codées « siège social » ou « services administratifs » (salle de sport, épicerie, transporteur) sorties des cibles le 7 décembre ; un code d'activité ne dit pas ce qu'il y a derrière la porte",
+   "accroche": "Une salle de sport, déclarée « activités des sièges sociaux ».",
+   "visuel": "2026-12/code-siege-salle-de-sport.png (humour : façade de salle de sport dessinée, plaque « siège social 70.10Z », fiche kali, tampon « sortie des cibles le 7 décembre »)",
+   "buffer": "6b1af3a8b77b51842b1341db"
+  },
+  {
+   "semaine": "2026-12-14",
+   "compte": "linkedin",
+   "pilier": "Le secteur a bougé",
+   "sujet": "6 354 sociétés ont changé de direction du 2 au 8 décembre (BODACC, France métropolitaine), classement des 6 premiers départements, 751 ventes et cessions de fonds",
+   "accroche": "6 354 sociétés ont changé de direction en sept jours.",
+   "visuel": "2026-12/direction-6354-semaine.png (grand chiffre orange, barres noires Paris, Hauts-de-Seine, Rhône, Bouches-du-Rhône, Nord, Moselle, source BODACC)",
+   "buffer": "6b1af3b8852692b83dfee365"
+  },
+  {
+   "semaine": "2026-12-14",
+   "compte": "youtube",
+   "pilier": "Le secteur a bougé",
+   "sujet": "Même thème en Short : compteur 6 354, barres par département, fiche transport routier Lyon 7e dont la note monte avec le changement de direction",
+   "accroche": "Trouver les entreprises qui viennent de changer de dirigeant",
+   "visuel": "2026-12/direction-semaine-vertical.mp4 (20 s, musique ré majeur 112 à la noire, marimba ; fin en cercle qui s'ouvre sur le logo)",
+   "buffer": "6b1af3b97542fe63e3b8b1f4"
+  },
+  {
+   "semaine": "2026-12-14",
+   "compte": "linkedin",
+   "pilier": "Dans kali",
+   "sujet": "Le compte rendu dicté : deux phrases en sortant de visite, mises au propre, relance proposée et validée, qui arrive dans la liste du jour",
+   "accroche": "18 h 40, sur le parking de la dernière visite.",
+   "visuel": "2026-12/compte-rendu-dicte-paysage.mp4 (23 s : horloge 18:40 et sept visites, fiches « compte rendu à faire », dictée d'un garage à Nantes, compte rendu, relance du lundi 1er février validée ; musique fa majeur 84 à la noire, piano électrique)",
+   "buffer": "6b1af3b9852692b83dfee368"
+  },
+  {
+   "semaine": "2026-12-14",
+   "compte": "youtube",
+   "pilier": "Dans kali",
+   "sujet": "Même vidéo du compte rendu dicté, format Short",
+   "accroche": "Compte rendu de visite commerciale : le dicter en deux phrases",
+   "visuel": "2026-12/compte-rendu-dicte-vertical.mp4",
+   "buffer": "6b1af3baabecacc767ad759b"
   }
  ]
 }
