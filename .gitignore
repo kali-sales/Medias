@@ -1,2 +1,3 @@
 sources/fonts/
 sources/visuels/.capture-*
+__pycache__/
