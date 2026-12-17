@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<!-- Semaine du 21 décembre 2026, Le secteur a bougé : 12 001 avis de création publiés au BODACC du 7 au 13 décembre 2026,
+     France métropolitaine, lus par le catalogue kali (table annonces, type creation, le 17 décembre). Villes : nom de la
+     ville de l'annonce, arrondissements regroupés. Cercles à surface proportionnelle. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#fff;color:#0B0B0B;font-family:G;padding:76px 72px 64px;display:flex;flex-direction:column;overflow:hidden}
+.sur{font:700 26px G;color:#626262}
+.chiffre{font:800 200px/1 J;letter-spacing:-.04em;color:#FF6B2C;margin-top:16px;font-variant-numeric:tabular-nums}
+h1{font:800 56px/1.12 J;letter-spacing:-.02em;margin-top:12px}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em u{position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:.06em;background:#FFC24B}
+.carte{margin-top:40px;border:1px solid #E5E5E5;border-radius:28px;padding:28px 32px 24px;box-shadow:0 24px 60px rgba(11,11,11,.08)}
+.carte .lab{display:flex;justify-content:space-between;font:500 21px G;color:#626262}
+.carte .lab b{color:#0B0B0B;font-weight:700}
+#bulles{position:relative;height:430px}
+.b{position:absolute;border-radius:50%;background:#0B0B0B;transform:translate(-50%,-50%)}
+.b.c{background:#E9E9E9}
+.t{position:absolute;transform:translate(-50%,0);text-align:center;white-space:nowrap}
+.t b{display:block;font:800 34px/1.1 J;font-variant-numeric:tabular-nums}
+.t span{font:500 22px G;color:#404040}
+.t.in{transform:translate(-50%,-50%);color:#fff}.t.in b{font-size:52px}.t.in span{font-size:26px}.t.in span{color:#fff}
+.aussi{margin-top:30px;display:flex;gap:14px;align-items:baseline;font:500 25px/1.35 G;color:#404040}
+.aussi b{font:800 36px J;color:#0B0B0B;font-variant-numeric:tabular-nums}
+.pied{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.logo{height:46px;width:auto;flex:none}.pied span{font:500 19px/1.35 G;color:#626262;text-align:right}
+</style></head><body>
+<p class="sur">Du 7 au 13 décembre 2026, France métropolitaine</p>
+<div class="chiffre">12&#8239;001</div>
+<h1>créations publiées au BODACC <em>en sept jours<u></u></em><span style="margin-left:-.1em">.</span></h1>
+<div class="carte">
+ <div class="lab"><b>Les villes où il s’en est publié le plus</b><span>créations</span></div>
+ <div id="bulles"></div>
+</div>
+<p class="aussi"><b>12&#8239;396</b><span>la semaine d’avant, du 30 novembre au 6 décembre.</span></p>
+<div class="pied">{{LOGO}}<span>Source : BODACC (DILA), avis de création<br>lus par le catalogue kali. Arrondissements regroupés.</span></div>
+<script>
+// [ville, nombre, x du centre, y du centre] ; rayon proportionnel à la racine du nombre (surface proportionnelle).
+const D=[["Paris",1448,170,215],["Marseille",229,445,95],["Toulouse",160,610,95],["Lyon",149,765,95],["Nice",115,525,300],["Montpellier",91,690,300]];
+const K=150/Math.sqrt(1448);
+let h='';
+for(const [n,v,x,y] of D){
+ const r=K*Math.sqrt(v), big=r>100;
+ h+=`<div class="b" style="left:${x}px;top:${y}px;width:${2*r}px;height:${2*r}px"></div>`;
+ h+= big?`<div class="t in" style="left:${x}px;top:${y}px"><b>${v.toLocaleString("fr-FR").replace(/\s/g,"\u202f")}</b><span>${n}</span></div>`
+        :`<div class="t" style="left:${x}px;top:${y+r+16}px"><b>${v}</b><span>${n}</span></div>`;
+}
+document.getElementById('bulles').innerHTML=h;
+</script>
+</body></html>

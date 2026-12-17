@@ -18,3 +18,20 @@
 - Musiques : `video/musique-direction.py` (ré majeur, 112 à la noire, ré, fa dièse mineur, sol, la ; marimba FM) et
   `video/musique-dicte.py` (fa majeur, 84 à la noire, sol m7, do 7, fa maj7, ré m7 ; piano électrique), avec
   `video/musique_commun.py` ; ramenées à -14 LUFS par `loudnorm` de ffmpeg en deux passes.
+
+## Semaine du 21 décembre 2026
+
+- `visuels/capture.py <page.html> <logo.svg> <sortie.png>` : capture une image fixe 1080 × 1350 en remplaçant `{{LOGO}}`
+  par le logo du dépôt kali-sales/project (`marque/logo-kali/svg/kali-logo.svg`) ; dit si la page déborde.
+- `visuels/fichiers-prospects-versions.html` (humour, Terrain : les sept versions du fichier de prospects, relaie le
+  guide du 21 décembre) et `visuels/creations-12001-villes.html` (12 001 créations au BODACC du 7 au 13 décembre,
+  cercles à surface proportionnelle par ville ; chiffres du catalogue kali lus le 17 décembre).
+- `video/creations-anim.html` (Short « 12 001 créations en sept jours », 20,5 s, vertical seul : compteur et grille de
+  points, cercles des villes, liste du matin ; plans qui glissent de côté, fin en volets noirs et logo dévoilé de gauche
+  à droite) et `video/hors-reseau-anim.html` (« Sans réseau, la visite continue », 23 s, paysage et vertical : barres de
+  réseau qui tombent, fiche hors ligne, note en attente, chiffres du jour, réseau revenu ; plans en fondu flou, fin en
+  quatre barres noires qui montent puis se retirent).
+- Musiques : `video/musique-creations.py` (si bémol majeur, 100 à la noire, si bémol, sol mineur, mi bémol, fa ; cordes
+  pincées Karplus-Strong) et `video/musique-hors-reseau.py` (mi mineur, 92 à la noire, mi mineur, do, sol, ré ; nappe
+  filtrée et cloches FM, le filtre se ferme quand le réseau tombe).
+- `video/assembler.py <muette.mp4> <musique.wav> <sortie.mp4>` : pose la musique à -14 LUFS (loudnorm en deux passes).

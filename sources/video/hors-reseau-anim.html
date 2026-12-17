@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo « Sans réseau, la visite continue » (semaine du 21 décembre 2026, Dans kali : hors réseau). Paysage 1920 × 1080 ;
+     vertical avec body.v. Rendue image par image : render(t). Exemple fictif, aucune vraie entreprise. Ce que la vidéo
+     montre suit la page kali-sales.fr/fonctionnalites/hors-reseau : la journée chargée le matin, les notes gardées sur le
+     téléphone puis envoyées au retour du réseau (kali ouverte, rien à lancer), la visite comptée dans les chiffres du jour. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:#FFFFFF;color:#0B0B0B;font-family:G}
+body{--W:1920px;--H:1080px;--cy:420px;--cardW:1100px;--u:1.2;--capY:850px;--cap:52px}
+body.v{--W:1080px;--H:1920px;--cy:800px;--cardW:960px;--u:1.32;--capY:1470px;--cap:60px}
+.sc{position:absolute;left:50%;top:var(--cy);width:var(--cardW);transform:translate(-50%,-50%);opacity:0}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:calc(28px*var(--u));padding:calc(34px*var(--u));box-shadow:0 24px 60px rgba(11,11,11,.10)}
+.lab{display:flex;justify-content:space-between;align-items:center;font:500 calc(24px*var(--u)) G;color:#626262}
+.lab b{color:#0B0B0B;font:700 calc(28px*var(--u)) J}
+/* le réseau */
+.res{display:flex;align-items:flex-end;gap:calc(14px*var(--u));height:calc(150px*var(--u))}
+.res i{display:block;width:calc(34px*var(--u));border-radius:calc(8px*var(--u));background:#0B0B0B}
+#s1{text-align:center}
+#s1 .res{justify-content:center}
+#etat{font:800 calc(84px*var(--u))/1.1 J;letter-spacing:-.02em;margin-top:calc(34px*var(--u))}
+#lieu{font:500 calc(30px*var(--u)) G;color:#626262;margin-top:calc(12px*var(--u))}
+/* la fiche */
+.pill{display:inline-flex;align-items:center;gap:12px;font:700 calc(22px*var(--u)) G;border-radius:999px;padding:calc(10px*var(--u)) calc(18px*var(--u));background:#F2F2F2;color:#404040}
+.pill svg{width:1.1em;height:1.1em}
+#fiche h3{font:800 calc(48px*var(--u))/1.15 J;margin-top:calc(22px*var(--u))}
+#fiche .sous{font:500 calc(27px*var(--u)) G;color:#626262;margin:6px 0 calc(18px*var(--u))}
+.lig{display:flex;justify-content:space-between;font:500 calc(26px*var(--u)) G;padding:calc(16px*var(--u)) 0;border-top:1px solid #F0F0F0}
+.lig:first-of-type{margin-top:calc(20px*var(--u))}
+.lig span{color:#626262}.lig b{font-weight:700}
+/* la note */
+#texte{margin-top:calc(22px*var(--u));font:500 calc(34px*var(--u))/1.4 G;min-height:calc(150px*var(--u))}
+#texte .c{display:inline-block;width:3px;height:1em;background:#FF6B2C;vertical-align:-.12em;margin-left:2px}
+.envoi{display:flex;align-items:center;justify-content:space-between;margin-top:calc(16px*var(--u));padding:calc(18px*var(--u)) calc(22px*var(--u));border-radius:calc(18px*var(--u));background:#FFF6E0}
+.envoi span{font:700 calc(25px*var(--u)) G;display:flex;align-items:center;gap:12px}
+.envoi svg{width:1.1em;height:1.1em}
+.envoi small{font:500 calc(21px*var(--u)) G;color:#626262}
+/* les chiffres du jour */
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16px*var(--u));margin-top:calc(22px*var(--u))}
+.tu{border-radius:calc(20px*var(--u));background:#F7F7F7;padding:calc(24px*var(--u)) calc(22px*var(--u))}
+.tu b{display:block;font:800 calc(92px*var(--u))/1 J;font-variant-numeric:tabular-nums}
+.tu span{font:500 calc(24px*var(--u)) G;color:#626262}
+.tu.vi{background:#FFF3EC}
+/* le retour du réseau */
+#s5 .haut{display:flex;align-items:center;justify-content:space-between}
+#s5 .res{height:calc(70px*var(--u));gap:calc(8px*var(--u))}
+#s5 .res i{width:calc(16px*var(--u));border-radius:4px}
+#s5 .lst{margin-top:calc(20px*var(--u))}
+.ln{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:calc(20px*var(--u)) calc(22px*var(--u));border-radius:calc(18px*var(--u));background:#F7F7F7}
+.ln + .ln{margin-top:calc(12px*var(--u))}
+.ln .n{font:700 calc(28px*var(--u))/1.2 J}.ln .n small{display:block;font:500 calc(21px*var(--u)) G;color:#626262}
+.badge{font:700 calc(22px*var(--u)) G;border-radius:12px;padding:10px 16px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.badge.att{background:#FFF6E0;color:#0B0B0B}.badge.ok{background:#0B0B0B;color:#fff}
+#cap{position:absolute;left:6%;right:6%;top:var(--capY);text-align:center;font:700 var(--cap)/1.2 J;letter-spacing:-.01em}
+#cap>span{display:inline-block;margin:0 .13em;position:relative}
+#cap u{position:absolute;left:0;bottom:-.08em;height:.12em;border-radius:.06em;background:#FFC24B}
+/* la fin : quatre barres de réseau montent et couvrent l'écran */
+#barres{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none;z-index:3}
+#barres i{flex:1;background:#0B0B0B;height:0}
+#fin{position:absolute;inset:0;background:#fff;clip-path:inset(100% 0 0 0)}
+#logo{position:absolute;left:50%;top:42%;width:calc(800px*var(--u));transform:translate(-50%,-50%);opacity:0}
+body.v #logo{width:820px;top:44%}
+#logo svg{width:100%;height:auto;display:block}
+#cta{position:absolute;left:0;right:0;top:calc(42% + 130px);text-align:center;opacity:0}
+body.v #cta{top:calc(44% + 160px)}
+#cta .a{font:700 calc(48px*var(--u)) J;position:relative;display:inline-block}
+#cta .a u{position:absolute;left:0;bottom:-.06em;height:.12em;border-radius:.06em;background:#FFC24B}
+#cta .b{font:500 calc(30px*var(--u)) G;color:#626262;margin-top:18px}
+</style></head><body>
+<div class="sc" id="s1"><div class="res" id="r1"><i></i><i></i><i></i><i></i></div><div id="etat">4G</div><div id="lieu">Sous-sol · zone d'activité</div></div>
+<div class="sc card" id="s2"><div class="lab"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.2-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></svg>Hors ligne · chargée à 7 h 50</span><span>Visite 5 sur 7</span></div>
+ <div id="fiche"><h3>Imprimerie, douze salariés</h3><div class="sous">Zone d'activité · Clermont-Ferrand</div>
+ <div class="lig"><span>Dernier passage</span><b>4 novembre</b></div>
+ <div class="lig"><span>À savoir</span><b>trois sites, un seul acheteur</b></div>
+ <div class="lig"><span>Note</span><b>78 sur 100</b></div></div></div>
+<div class="sc card" id="s3"><div class="lab"><b>Note de visite</b><span>Imprimerie · Clermont-Ferrand</span></div>
+ <div id="texte"></div>
+ <div class="envoi" id="env"><span><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>En attente d'envoi</span><small>gardée sur le téléphone</small></div></div>
+<div class="sc card" id="s4"><div class="lab"><b>Vos chiffres du jour</b><span>jeudi</span></div>
+ <div class="tuiles"><div class="tu vi" id="tv"><b id="nv">4</b><span>visites</span></div><div class="tu"><b>3</b><span>appels</span></div><div class="tu"><b>2</b><span>relances</span></div></div></div>
+<div class="sc card" id="s5"><div class="haut"><b style="font:700 calc(28px*var(--u)) J">Notes à envoyer</b><div class="res" id="r5"><i></i><i></i><i></i><i></i></div></div>
+ <div class="lst"><div class="ln"><div class="n">Note de visite<small>Imprimerie · Clermont-Ferrand</small></div><div class="badge att" id="bd">En attente</div></div>
+ <div class="ln"><div class="n">Compte rendu<small>Garage · Riom</small></div><div class="badge ok">Envoyé</div></div></div></div>
+<div id="barres"><i></i><i></i><i></i><i></i></div>
+<div id="fin"><div id="logo"></div><div id="cta"><div class="a">Demander une <span style="position:relative">démo<u id="ctau"></u></span></div><div class="b">kali-sales.fr</div></div></div>
+<div id="cap"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, oc=x=>1-Math.pow(1-x,3);
+const prog=(t,a,d)=>cl((t-a)/d);
+fetch('logo.svg').then(r=>r.text()).then(s=>document.getElementById('logo').innerHTML=s);
+const NOTE="Veut un devis pour ses trois sites avant fin janvier. Rappeler l'acheteur lundi.";
+const CAPS=[
+ [0.2,1.9,"Zone d'activité, au sous-sol."],
+ [2.1,3.9,"Plus une barre de *réseau*."],
+ [4.3,6.2,"La fiche s'ouvre quand *même*."],
+ [6.4,8.2,"Chargée ce matin, avec la *tournée*."],
+ [8.7,10.5,"Vous notez sur le *moment*."],
+ [10.7,12.4,"La note attend sur le *téléphone*."],
+ [12.9,16.0,"La visite compte déjà dans vos *chiffres*."],
+ [16.5,19.4,"Le réseau revient : la note part, sans rien *lancer*."]
+];
+function setCap(t){
+ let html='';
+ for(const [a,b,txt] of CAPS){
+  if(t<a||t>b+.3) continue;
+  const ws=txt.split(' '), out=cl((t-b)/.3);
+  html=ws.map((w,i)=>{
+   const p=oc(prog(t,a+i*.08,.24)), key=w.includes('*'), word=w.replace(/\*/g,''), m=word.match(/^(.*?)([.,:]?)$/);
+   const u=key?`<u style="width:${100*oc(prog(t,a+ws.length*.08+.08,.4))}%"></u>`:'';
+   return `<span style="opacity:${p*(1-out)};transform:translateX(${(1-p)*-18}px)"><span style="position:relative">${m[1]}${u}</span>${m[2]}</span>`;
+  }).join(' ');
+ }
+ document.getElementById('cap').innerHTML=html;
+}
+// Les plans passent en fondu, avec un flou et un léger recul : comme une mise au point.
+function plan(id,t,a,b){
+ const el=document.getElementById(id), pin=io(prog(t,a,.55)), pout=io(prog(t,b-.5,.5));
+ el.style.opacity=pin*(1-pout);
+ el.style.filter=`blur(${(1-pin)*14 + pout*14}px)`;
+ el.style.transform=`translate(-50%,-50%) scale(${1.06-.06*pin-.05*pout})`;
+}
+function barres(id,n){ // n de 0 à 4, en continu
+ document.querySelectorAll('#'+id+' i').forEach((b,i)=>{const h=(i+1)/4, on=cl(n-i); b.style.height=(h*100)+'%'; b.style.background=on>0.5?'#0B0B0B':'#E5E5E5'; b.style.transform=`scaleY(${.92+.08*on})`; b.style.transformOrigin='bottom';});
+}
+function render(t){
+ // 1. les barres tombent une à une
+ plan('s1',t,-1,4.2);
+ const n1=4-4*cl((t-0.7)/1.6); barres('r1',Math.round(n1*4)/4>=0?n1:0);
+ document.getElementById('etat').textContent=n1<.5?'Aucun réseau':(n1<2.5?'Réseau faible':'4G');
+ // 2. la fiche s'ouvre quand même
+ plan('s2',t,4.0,8.6);
+ document.querySelectorAll('#fiche .lig').forEach((l,i)=>{const q=oc(prog(t,4.6+i*.18,.4)); l.style.opacity=q; l.style.transform=`translateY(${(1-q)*14}px)`;});
+ // 3. la note s'écrit, et attend
+ plan('s3',t,8.4,12.8);
+ const nch=Math.round(NOTE.length*cl((t-8.9)/2.2)); document.getElementById('texte').innerHTML=NOTE.slice(0,nch)+(t>8.6&&t<11.6?'<span class="c"></span>':'');
+ const ev=oc(prog(t,11.0,.5)), E=document.getElementById('env'); E.style.opacity=ev; E.style.transform=`translateY(${(1-ev)*16}px)`;
+ // 4. la visite compte : 4 devient 5
+ plan('s4',t,12.6,16.4);
+ const ok=t>14.0, f=prog(t,14.0,.5); document.getElementById('nv').textContent=ok?'5':'4';
+ document.getElementById('nv').style.color=ok?'#FF6B2C':'#0B0B0B';
+ document.getElementById('tv').style.transform=`scale(${1+.08*Math.sin(Math.PI*f)})`;
+ // 5. le réseau revient, la note part
+ plan('s5',t,16.2,19.8);
+ barres('r5',4*cl((t-16.7)/1.0));
+ const parti=t>18.0, B=document.getElementById('bd'); B.textContent=parti?'Envoyée':'En attente'; B.className='badge '+(parti?'ok':'att');
+ B.style.transform=`scale(${1+.12*Math.sin(Math.PI*prog(t,18.0,.35))})`;
+ // la fin : quatre barres noires montent, de la plus courte à la plus haute, puis se retirent vers le haut
+ document.querySelectorAll('#barres i').forEach((b,i)=>{const a=io(prog(t,19.5+i*.1,.55)); b.style.height=(a*100)+'%';});
+ const r=io(prog(t,20.35,.6)); document.getElementById('barres').style.clipPath=`inset(0 0 ${r*100}% 0)`;
+ document.getElementById('fin').style.clipPath=t<20.3?'inset(100% 0 0 0)':`inset(0 0 ${r*0}% 0)`;
+ const lg=oc(prog(t,20.7,.6)), L=document.getElementById('logo'); L.style.opacity=lg; L.style.transform=`translate(-50%,-50%) scale(${.96+.04*lg})`;
+ const ct=oc(prog(t,21.2,.6)), C=document.getElementById('cta'); C.style.opacity=ct; C.style.transform=`translateY(${(1-ct)*22}px)`;
+ document.getElementById('ctau').style.width=100*oc(prog(t,21.7,.5))+'%';
+ setCap(t);
+}
+window.render=render;
+</script>
+</body></html>

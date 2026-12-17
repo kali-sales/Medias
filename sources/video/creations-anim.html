@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Short « 12 001 créations en sept jours » (semaine du 21 décembre 2026, Le secteur a bougé). Vertical 1080 × 1920.
+     Rendu image par image : render(t). Chiffres : catalogue kali, BODACC (DILA), avis de création du 7 au 13 décembre
+     2026, France métropolitaine ; villes : arrondissements regroupés. La liste du matin est un exemple fictif. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFFFFF;color:#0B0B0B;font-family:G}
+.sc{position:absolute;left:50%;top:800px;width:960px;transform:translate(-50%,-50%);opacity:0}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:36px;padding:44px;box-shadow:0 24px 60px rgba(11,11,11,.10)}
+.lab{display:flex;justify-content:space-between;align-items:center;font:500 30px G;color:#626262}
+.lab b{color:#0B0B0B;font:700 34px J}
+/* 1. le compteur et les points */
+#cpt{font:800 190px/1 J;letter-spacing:-.04em;color:#FF6B2C;font-variant-numeric:tabular-nums;margin-top:26px}
+#cptl{font:700 40px J;margin-top:8px}
+#pts{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:40px}
+#pts i{display:block;aspect-ratio:1;border-radius:50%;background:#F0F0F0}
+#pts i.on{background:#0B0B0B}
+.leg{font:500 26px G;color:#626262;margin-top:26px}
+/* 2. les villes */
+#villes{position:relative;height:860px;margin-top:10px}
+.b{position:absolute;border-radius:50%;background:#0B0B0B;transform:translate(-50%,-50%)}
+.t{position:absolute;transform:translate(-50%,0);text-align:center;white-space:nowrap}
+.t b{display:block;font:800 46px/1.1 J;font-variant-numeric:tabular-nums}
+.t span{font:500 30px G;color:#404040}
+.t.in{transform:translate(-50%,-50%);color:#fff}.t.in b{font-size:78px}.t.in span{font-size:36px;color:#fff}
+/* 3. la liste du matin */
+.f{display:flex;align-items:center;gap:26px;padding:28px 30px;border-radius:26px;background:#F7F7F7;margin-top:20px}
+.f .n{flex:1;font:700 38px/1.2 J}.f .n small{display:block;font:500 28px G;color:#626262;margin-top:4px}
+.f .note{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font:800 40px J;background:#fff;border:3px solid #E5E5E5;flex:none}
+.f.neuf{background:#FFF3EC}.f.neuf .note{border-color:#FF6B2C;color:#FF6B2C}
+#raison{margin-top:20px;display:flex;gap:16px;align-items:center;font:500 28px/1.35 G;color:#404040;padding:0 6px}
+#raison i{width:16px;height:16px;border-radius:50%;background:#FF6B2C;flex:none}
+#cap{position:absolute;left:6%;right:6%;top:1470px;text-align:center;font:700 62px/1.2 J;letter-spacing:-.01em}
+#cap>span{display:inline-block;margin:0 .13em;position:relative}
+#cap u{position:absolute;left:0;bottom:-.08em;height:.12em;border-radius:.06em;background:#FFC24B}
+/* la fin : des volets */
+.vo{position:absolute;left:0;width:100%;height:25.2%;background:#0B0B0B;transform:translateX(100%)}
+#fin{position:absolute;inset:0;background:#fff;opacity:0}
+#logo{position:absolute;left:50%;top:44%;width:820px;transform:translate(-50%,-50%);clip-path:inset(0 100% 0 0)}
+#logo svg{width:100%;height:auto;display:block}
+#cta{position:absolute;left:0;right:0;top:calc(44% + 160px);text-align:center;opacity:0}
+#cta .a{font:700 64px J;position:relative;display:inline-block}
+#cta .a u{position:absolute;left:0;bottom:-.06em;height:.12em;border-radius:.06em;background:#FFC24B}
+#cta .b2{font:500 40px G;color:#626262;margin-top:18px}
+</style></head><body>
+<div class="sc card" id="s1"><div class="lab"><b>BODACC</b><span>du 7 au 13 décembre</span></div>
+ <div id="cpt">0</div><div id="cptl">créations publiées</div><div id="pts"></div><div class="leg">Un point, cent créations. France métropolitaine.</div></div>
+<div class="sc card" id="s2"><div class="lab"><b>Par ville</b><span>créations</span></div><div id="villes"></div></div>
+<div class="sc card" id="s3"><div class="lab"><b>Votre liste du matin</b><span>Toulouse</span></div>
+ <div id="liste"><div class="f neuf" id="fN"><div class="n">Agence de communication<small>Toulouse · créée cette semaine</small></div><div class="note">86</div></div>
+ <div class="f" id="f1"><div class="n">Cabinet d'architectes<small>Blagnac · ouvert en octobre</small></div><div class="note">71</div></div>
+ <div class="f" id="f2"><div class="n">Atelier de menuiserie<small>Colomiers · repris en novembre</small></div><div class="note">64</div></div></div>
+ <div id="raison"><i></i><span>Raison : création parue au BODACC le 10 décembre</span></div></div>
+<div id="vol"><div class="vo" style="top:0"></div><div class="vo" style="top:25%"></div><div class="vo" style="top:50%"></div><div class="vo" style="top:75%"></div></div>
+<div id="fin"><div id="logo"></div><div id="cta"><div class="a">Demander une <span style="position:relative">démo<u id="ctau"></u></span></div><div class="b2">kali-sales.fr</div></div></div>
+<div id="cap"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, oc=x=>1-Math.pow(1-x,3);
+const prog=(t,a,d)=>cl((t-a)/d);
+const ob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);}; // léger rebond
+const fr=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u202f');
+fetch('logo.svg').then(r=>r.text()).then(s=>document.getElementById('logo').innerHTML=s);
+// 120 points (12 001 créations ≈ 120 × 100), allumés dans un ordre mêlé mais fixe
+const N=120, h32=k=>{let x=(k+1)*2654435761>>>0; x^=x>>>15; x=Math.imul(x,2246822519)>>>0; x^=x>>>13; return x>>>0;}, ordre=[...Array(N).keys()].sort((a,b)=>h32(a)-h32(b));
+const rang=new Array(N); ordre.forEach((k,i)=>rang[k]=i);
+document.getElementById('pts').innerHTML=Array.from({length:N},(_,i)=>`<i id="p${i}"></i>`).join('');
+const V=[["Paris",1448,440,300],["Marseille",229,110,690],["Toulouse",160,290,690],["Lyon",149,450,690],["Nice",115,605,690],["Montpellier",91,770,690]];
+const K=200/Math.sqrt(1448);
+document.getElementById('villes').innerHTML=V.map(([n,v,x,y],i)=>{const r=K*Math.sqrt(v), big=i===0;
+ return `<div class="b" id="b${i}" style="left:${x}px;top:${y}px;width:${2*r}px;height:${2*r}px"></div>`+
+ (big?`<div class="t in" id="tb${i}" style="left:${x}px;top:${y}px"><b>${fr(v)}</b><span>${n}</span></div>`
+     :`<div class="t" id="tb${i}" style="left:${x}px;top:${y+r+18}px"><b>${v}</b><span>${n}</span></div>`);}).join('');
+const CAPS=[
+ [0.2,2.5,"Du 7 au 13 décembre, au *BODACC*."],
+ [2.7,5.0,"12\u202f001 créations en sept *jours*."],
+ [5.4,7.9,"Paris en tête, avec 1\u202f448 *créations*."],
+ [8.1,10.5,"Puis Marseille, Toulouse et *Lyon*."],
+ [10.9,13.4,"kali lit ces annonces chaque *jour*."],
+ [13.6,16.0,"Celles qui ressemblent à vos clients *montent*."]
+];
+function setCap(t){
+ let html='';
+ for(const [a,b,txt] of CAPS){
+  if(t<a||t>b+.3) continue;
+  const ws=txt.split(' '), out=cl((t-b)/.3);
+  html=ws.map((w,i)=>{
+   const p=oc(prog(t,a+i*.09,.26)), key=w.includes('*'), word=w.replace(/\*/g,''), m=word.match(/^(.*?)([.,:]?)$/);
+   const u=key?`<u style="width:${100*oc(prog(t,a+ws.length*.09+.08,.4))}%"></u>`:'';
+   return `<span style="opacity:${p*(1-out)};transform:scale(${.85+.15*p});filter:blur(${(1-p)*5}px)"><span style="position:relative">${m[1]}${u}</span>${m[2]}</span>`;
+  }).join(' ');
+ }
+ document.getElementById('cap').innerHTML=html;
+}
+// Les plans entrent et sortent par la gauche et la droite, comme des cartes qu'on fait glisser.
+function plan(id,t,a,b){
+ const el=document.getElementById(id), pin=io(prog(t,a,.6)), pout=io(prog(t,b-.55,.55));
+ el.style.opacity=Math.min(1,pin*1.4)*(1-pout);
+ el.style.transform=`translate(calc(-50% + ${(1-pin)*700 - pout*700}px), -50%) rotate(${(1-pin)*4 - pout*4}deg)`;
+}
+function render(t){
+ // 1. le compteur monte, les points s'allument
+ plan('s1',t,-1,5.25);
+ const c=io(prog(t,0.4,3.6)); document.getElementById('cpt').textContent=fr(Math.round(12001*c));
+ for(let i=0;i<N;i++){const on=rang[i]/N < c; const el=document.getElementById('p'+i); el.className=on?'on':'';
+  const q=prog(t,0.4+3.6*rang[i]/N,.25); el.style.transform=`scale(${1+.35*Math.sin(Math.PI*q)})`;}
+ // 2. les villes : les cercles éclosent l'un après l'autre
+ plan('s2',t,5.0,10.8);
+ V.forEach((_,i)=>{const a=i===0?5.5:8.1+(i-1)*.32, p=ob(prog(t,a,.55)), q=oc(prog(t,a+.25,.4));
+  document.getElementById('b'+i).style.transform=`translate(-50%,-50%) scale(${Math.max(0,p)})`;
+  const tb=document.getElementById('tb'+i); tb.style.opacity=q; tb.style.marginTop=(1-q)*16+'px';});
+ // 3. la liste du matin : une fiche neuve prend la tête
+ plan('s3',t,10.6,16.4);
+ const e=oc(prog(t,12.2,.7));
+ const fN=document.getElementById('fN'); fN.style.opacity=e; fN.style.maxHeight=(e*170)+'px'; fN.style.marginTop=(e*20)+'px';
+ fN.style.paddingTop=fN.style.paddingBottom=(e*28)+'px'; fN.style.overflow='hidden'; fN.style.transform=`scale(${.96+.04*e})`;
+ const r=oc(prog(t,14.0,.6)), R=document.getElementById('raison'); R.style.opacity=r; R.style.transform=`translateX(${(1-r)*40}px)`;
+ // la fin : quatre volets passent, le logo se dévoile de gauche à droite
+ document.querySelectorAll('.vo').forEach((v,i)=>{const a=io(prog(t,16.2+i*.08,.5)), b=io(prog(t,16.9+i*.08,.5));
+  v.style.transform=`translateX(${(1-a)*100 - b*100}%)`;});
+ document.getElementById('fin').style.opacity=t>16.75?1:0;
+ const lg=io(prog(t,17.1,.8)); document.getElementById('logo').style.clipPath=`inset(0 ${(1-lg)*100}% 0 0)`;
+ const ct=oc(prog(t,17.8,.6)), C=document.getElementById('cta'); C.style.opacity=ct; C.style.transform=`translateY(${(1-ct)*22}px)`;
+ document.getElementById('ctau').style.width=100*oc(prog(t,18.3,.5))+'%';
+ setCap(t);
+}
+window.render=render;
+</script>
+</body></html>

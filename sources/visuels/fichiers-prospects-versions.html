@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<!-- Semaine du 21 décembre 2026, Terrain (humour) : les sept versions du fichier de prospects. Noms de fichiers fictifs.
+     Relaie le guide « Un fichier, un tableur et Google Maps : ce que coûte vraiment le bricolage » (paru le 21 décembre). -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#fff;color:#0B0B0B;font-family:G;padding:80px 72px 64px;display:flex;flex-direction:column;overflow:hidden}
+h1{font:800 72px/1.08 J;letter-spacing:-.025em}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em u{position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:.06em;background:#FFC24B}
+.sous{font:500 30px/1.35 G;color:#626262;margin-top:20px}
+.fen{margin-top:40px;border:1px solid #E5E5E5;border-radius:26px;box-shadow:0 24px 60px rgba(11,11,11,.08);overflow:hidden;position:relative}
+.barre{display:flex;align-items:center;gap:12px;padding:20px 26px;border-bottom:1px solid #EEEEEE;background:#FAFAFA;font:500 21px G;color:#626262}
+.barre i{width:14px;height:14px;border-radius:50%;background:#E0E0E0;display:block}
+.barre b{color:#0B0B0B;margin-left:14px}
+.tete,.f{display:grid;grid-template-columns:46px 1fr 250px;align-items:center;gap:16px;padding:0 26px}
+.tete{height:50px;font:700 17px G;color:#ADADAD;letter-spacing:.04em;text-transform:uppercase}
+.f{height:62px;border-top:1px solid #F2F2F2;font:500 24px G}
+.f span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f small{font:500 21px G;color:#626262;text-align:right;font-variant-numeric:tabular-nums}
+.f.chaud{background:#FFF3EC}
+.ic{width:34px;height:40px;border-radius:5px;border:2px solid #0B0B0B;position:relative;background:#fff}
+.ic:before{content:"";position:absolute;left:5px;right:5px;top:11px;bottom:6px;background:repeating-linear-gradient(#0B0B0B 0 2px,transparent 2px 7px),repeating-linear-gradient(90deg,#0B0B0B 0 2px,transparent 2px 8px);opacity:.55}
+.dia{position:relative;margin:30px 18px 0 auto;width:600px;z-index:2;background:#fff;border:1px solid #E5E5E5;border-radius:22px;padding:26px 28px 24px;box-shadow:0 26px 70px rgba(11,11,11,.18);transform:rotate(-1.6deg)}
+.dia b{display:block;font:800 30px/1.2 J}
+.dia p{font:500 21px/1.35 G;color:#626262;margin-top:8px}
+.bt{display:flex;gap:12px;margin-top:18px}
+.bt span{flex:1;text-align:center;font:700 20px/1.25 G;border-radius:14px;padding:14px 10px;background:#F2F2F2}
+.bt span small{display:block;font:500 17px G;color:#626262;margin-top:3px}
+.bt span.o{background:#0B0B0B;color:#fff}.bt span.o small{color:#CFCFCF}
+.pied{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.logo{height:46px;width:auto;flex:none}.pied span{font:500 21px/1.35 G;color:#626262;text-align:right}
+.pied span b{color:#0B0B0B}
+</style></head><body>
+<h1>Le bon fichier de prospects, c’est <em>lequel<u></u></em>&#8239;?</h1>
+<p class="sous">Une seule version fait foi. En théorie.</p>
+<div class="fen">
+ <div class="barre"><i></i><i></i><i></i><b>Documents</b><span>›</span><span>Prospection</span><span style="margin-left:auto">7 éléments</span></div>
+ <div class="tete"><span></span><span>Nom</span><span style="text-align:right">Modifié</span></div>
+ <div id="liste"></div>
+</div>
+ <div class="dia"><b>Quelle version garder&#8239;?</b><p>La même cellule a changé dans deux copies du fichier.</p>
+  <div class="bt"><span>La mienne<small>hier, 22 h 47</small></span><span class="o">La sienne<small>ce matin, 7 h 58</small></span></div></div>
+<div class="pied">{{LOGO}}<span>Ce que coûte vraiment le bricolage&#8239;:<br>le guide sur <b>kali-sales.fr</b></span></div>
+<script>
+const F=[["prospects.xlsx","14/03/2023"],["prospects_v2.xlsx","02/10/2024"],["prospects_FINAL.xlsx","06/01/2025"],["prospects_FINAL_v2.xlsx","18/06/2025"],["prospects_FINAL_corrigé.xlsx","11/12/2026"],["prospects_FINAL_corrigé (1).xlsx","hier, 22 h 47",1],["NE PAS TOUCHER_prospects.xlsx","aujourd’hui, 7 h 58",1]];
+document.getElementById('liste').innerHTML=F.map(([n,d,c])=>`<div class="f${c?' chaud':''}"><div class="ic"></div><span>${n}</span><small>${d}</small></div>`).join('');
+</script>
+</body></html>
