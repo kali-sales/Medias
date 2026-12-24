@@ -35,3 +35,20 @@
   pincées Karplus-Strong) et `video/musique-hors-reseau.py` (mi mineur, 92 à la noire, mi mineur, do, sol, ré ; nappe
   filtrée et cloches FM, le filtre se ferme quand le réseau tombe).
 - `video/assembler.py <muette.mp4> <musique.wav> <sortie.mp4>` : pose la musique à -14 LUFS (loudnorm en deux passes).
+
+## Semaine du 28 décembre 2026
+
+- `visuels/registres-semaine-noel.html` (Le secteur a bougé : trois relevés empilés, créations, changements de direction,
+  ventes et cessions de fonds, du 17 au 23 décembre face à la semaine d'avant ; chiffres du catalogue kali lus le
+  24 décembre). Capture : `visuels/capture.py`.
+- `video/registres-noel-anim.html` (Short « La semaine avant Noël, les registres n'ont pas ralenti », 20,5 s, vertical seul :
+  le semainier qui s'allume, le tableau qui monte par rangées, la frise des premières semaines, une fiche fictive et ses
+  raisons ; plans qui montent comme des feuillets, fin en damier de jours qui se retourne en vague diagonale) et
+  `video/barrage-anim.html` (« Le barrage, répété avant le vrai appel », Training, 23 s, paysage et vertical : l'accueil qui
+  décroche, l'objectif « Passer le barrage », l'appel joué par kali intelligence, le score sur 100 et sa grille, les
+  séances ; plans qui arrivent de loin et poussent le précédent vers l'avant, fin en onde de voix qui couvre l'écran).
+- `video/ia.svg` : la marque de kali intelligence, copie de `marque/logo-kali/ia/kali-ia.svg` (dépôt kali-sales/project) ;
+  `rendu-page.py` attend désormais qu'elle soit posée (`[data-ia]`) avant la première image.
+- Musiques : `video/musique-registres-noel.py` (la majeur, 104 à la noire, la, do dièse mineur, fa dièse mineur, ré ; boîte
+  à musique et orgue doux) et `video/musique-barrage.py` (do majeur, 86 à la noire en croches balancées, ré mineur 7,
+  sol 7, do majeur 7, la 7 ; piano, contrebasse en marche, balais), posées à -14 LUFS par `video/assembler.py`.

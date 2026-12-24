@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Short « La semaine avant Noël, les registres n'ont pas ralenti » (semaine du 28 décembre 2026, Le secteur a bougé).
+     Vertical 1080 × 1920. Rendu image par image : render(t). Chiffres : catalogue kali lu le 24 décembre 2026, BODACC (DILA),
+     France métropolitaine, annonces du 17 au 23 décembre (et du 10 au 16 pour la semaine d'avant) : 13 164 créations
+     publiées (12 248), 7 268 sociétés au changement de direction (6 348), 771 ventes et cessions de fonds (733).
+     La fiche est un exemple fictif. Ce qu'elle montre suit kali-sales.fr/fonctionnalites/signaux : une note sur 100 calée
+     sur le client type, une création récente qui la fait monter, des raisons écrites, datées et sourcées.
+     Plans : le semainier qui s'allume, le tableau qui monte par rangées, la frise des premières semaines, la fiche ;
+     fin en damier de jours qui se retourne en vague diagonale. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFFFFF;color:#0B0B0B;font-family:G}
+.sc{position:absolute;left:50%;top:790px;width:960px;transform:translate(-50%,-50%);opacity:0}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:36px;padding:44px;box-shadow:0 24px 60px rgba(11,11,11,.10)}
+.lab{display:flex;justify-content:space-between;align-items:center;font:500 30px G;color:#626262}
+.lab b{color:#0B0B0B;font:700 34px J}
+/* 1. le semainier */
+#jours{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:34px}
+.j{border-radius:22px;background:#F4F4F4;padding:20px 0 18px;text-align:center}
+.j span{display:block;font:500 24px G;color:#626262}
+.j b{display:block;font:800 52px/1.1 J;margin-top:4px}
+.j.on{background:#0B0B0B}.j.on span{color:#BDBDBD}.j.on b{color:#fff}
+#cpt{font:800 200px/1 J;letter-spacing:-.04em;color:#FF6B2C;font-variant-numeric:tabular-nums;margin-top:44px}
+#cptl{font:700 42px J;margin-top:8px}
+/* 2. le tableau */
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0;border-top:1px solid #EEEEEE}
+.row:first-of-type{margin-top:22px}
+.row .nm{font:500 32px/1.25 G;color:#404040;max-width:470px}
+.row .v{text-align:right}
+.row .v b{display:block;font:800 92px/1 J;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.row .v small{display:inline-flex;align-items:center;gap:8px;font:700 26px G;background:#F2F2F2;border-radius:999px;padding:6px 14px;margin-top:10px}
+.row .v small svg{width:20px;height:20px}
+/* 3. la frise */
+#frise{position:relative;height:450px;margin-top:20px}
+#rail{position:absolute;left:0;right:0;top:210px;height:8px;border-radius:4px;background:#E5E5E5}
+#bande{position:absolute;left:4%;top:150px;height:128px;border-radius:24px;background:#FFF3EC;width:0}
+#bandel{position:absolute;left:4%;top:70px;font:700 30px G;color:#0B0B0B;white-space:nowrap;display:flex;align-items:center;gap:14px}
+#bandel i{width:22px;height:22px;border-radius:6px;background:#FFE1D1}
+.rep{position:absolute;top:310px;transform:translateX(-50%);text-align:center;font:500 26px/1.3 G;color:#626262;white-space:nowrap}
+.rep b{display:block;font:700 30px J;color:#0B0B0B}
+.rep:before{content:'';position:absolute;left:50%;top:-40px;width:3px;height:30px;background:#BDBDBD;transform:translateX(-50%)}
+#mk{position:absolute;top:186px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#FF6B2C;border:8px solid #fff;box-shadow:0 6px 20px rgba(11,11,11,.18)}
+#mkl{position:absolute;top:300px;transform:translateX(-50%);background:#0B0B0B;color:#fff;border-radius:18px;padding:16px 22px;font:700 30px J;white-space:nowrap}
+#mkl small{display:block;font:500 24px G;color:#BDBDBD;margin-top:2px}
+#choix{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+#choix span{font:700 28px G;border-radius:999px;padding:14px 24px;background:#F4F4F4}
+/* 4. la fiche */
+#fiche .haut{display:flex;align-items:center;gap:32px;margin-top:26px}
+#fiche h3{font:800 50px/1.12 J}
+#fiche .sous{font:500 30px G;color:#626262;margin-top:8px}
+#anneau{width:170px;height:170px;flex:none;position:relative}
+#anneau svg{width:100%;height:100%;transform:rotate(-90deg)}
+#anneau b{position:absolute;inset:0;display:grid;place-items:center;font:800 64px J;color:#FF6B2C}
+#anneau small{position:absolute;left:0;right:0;bottom:28px;text-align:center;font:500 22px G;color:#626262}
+.pq{margin-top:30px;font:700 28px J}
+.rs{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:1px solid #EEEEEE;font:500 30px/1.35 G}
+.rs:first-of-type{margin-top:14px}
+.rs i{width:18px;height:18px;border-radius:50%;background:#0B0B0B;flex:none;margin-top:10px}
+.rs.vi i{background:#FF6B2C}
+.rs small{display:block;font:500 24px G;color:#626262;margin-top:4px}
+#cap{position:absolute;left:6%;right:6%;top:1470px;text-align:center;font:700 62px/1.2 J;letter-spacing:-.01em}
+#cap>span{display:inline-block;margin:0 .13em;position:relative}
+#cap u{position:absolute;left:0;bottom:-.08em;height:.12em;border-radius:.06em;background:#FFC24B}
+/* la fin : un damier de jours qui se retourne */
+#damier{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(10,1fr);z-index:3;pointer-events:none}
+#damier i{background:#0B0B0B;transform:scale(0)}
+#fin{position:absolute;inset:0;background:#fff;opacity:0;z-index:2}
+#logo{position:absolute;left:50%;top:44%;width:820px;transform:translate(-50%,-50%);opacity:0}
+#logo svg{width:100%;height:auto;display:block}
+#cta{position:absolute;left:0;right:0;top:calc(44% + 160px);text-align:center;opacity:0}
+#cta .a{font:700 64px J;position:relative;display:inline-block}
+#cta .a u{position:absolute;left:0;bottom:-.06em;height:.12em;border-radius:.06em;background:#FFC24B}
+#cta .b{font:500 40px G;color:#626262;margin-top:18px}
+</style></head><body>
+<div class="sc card" id="s1"><div class="lab"><b>Décembre 2026</b><span>BODACC, France métropolitaine</span></div>
+ <div id="jours"></div>
+ <div id="cpt">0</div><div id="cptl">créations publiées</div></div>
+<div class="sc card" id="s2"><div class="lab"><b>Du 17 au 23 décembre</b><span>face à la semaine d'avant</span></div>
+ <div class="row"><div class="nm">Créations publiées</div><div class="v"><b>13&#8239;164</b><small data-up></small></div></div>
+ <div class="row"><div class="nm">Sociétés qui ont changé de direction</div><div class="v"><b>7&#8239;268</b><small data-up></small></div></div>
+ <div class="row"><div class="nm">Ventes et cessions de fonds</div><div class="v"><b>771</b><small data-up></small></div></div></div>
+<div class="sc card" id="s3"><div class="lab"><b>Une entreprise créée le 18 décembre</b></div>
+ <div id="frise"><div id="rail"></div><div id="bandel"><i></i>Les premières semaines : elle choisit</div><div id="bande"></div>
+  <div class="rep" style="left:4%"><b>18 déc.</b>créée</div>
+  <div class="rep" style="left:96%;transform:translateX(-100%);text-align:right"><b>fin janvier</b>&nbsp;</div>
+  <div id="mk"></div><div id="mkl"></div></div>
+ <div id="choix"><span>ses contrats</span><span>son assurance</span><span>son terminal de paiement</span><span>son expert-comptable</span></div></div>
+<div class="sc card" id="s4"><div class="lab"><b>Votre liste du lundi 4 janvier</b><span>1 sur 12</span></div>
+ <div id="fiche"><div class="haut"><div id="anneau"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#F0F0F0" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#FF6B2C" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="nt">0</b><small>sur 100</small></div>
+ <div><h3>Atelier de menuiserie</h3><div class="sous">Tours, créée il y a 17 jours</div></div></div>
+ <div class="pq">Pourquoi maintenant</div>
+ <div class="rs vi"><i></i><div>Une création toute récente<small>Publiée au BODACC le 18 décembre</small></div></div>
+ <div class="rs"><i></i><div>Une activité proche de vos clients<small>Menuiserie et agencement</small></div></div>
+ <div class="rs"><i></i><div>Une taille comme vos clients<small>Moins de dix salariés</small></div></div></div></div>
+<div id="damier"></div>
+<div id="fin"><div id="logo"></div><div id="cta"><div class="a">Demander une <span style="position:relative">démo<u id="ctau"></u></span></div><div class="b">kali-sales.fr</div></div></div>
+<div id="cap"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, oc=x=>1-Math.pow(1-x,3);
+const prog=(t,a,d)=>cl((t-a)/d), $=id=>document.getElementById(id);
+const fr=n=>Math.round(n).toLocaleString('fr-FR').replace(/\s/g,'\u202F');
+fetch('logo.svg').then(r=>r.text()).then(s=>$('logo').innerHTML=s);
+const JOURS=[['jeu.',17],['ven.',18],['sam.',19],['dim.',20],['lun.',21],['mar.',22],['mer.',23]];
+$('jours').innerHTML=JOURS.map(([d,n])=>`<div class="j"><span>${d}</span><b>${n}</b></div>`).join('');
+const fl='<svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+const UP=['7','14','5']; document.querySelectorAll('[data-up]').forEach((s,i)=>s.innerHTML=`${fl}${UP[i]}\u00A0%`);
+$('damier').innerHTML='<i></i>'.repeat(60);
+const CAPS=[
+ [0.2,2.1,"La semaine avant *Noël*."],
+ [2.3,4.4,"13 164 entreprises *créées*."],
+ [4.8,8.6,"Les registres n’ont pas *ralenti*."],
+ [9.1,11.0,"Le 4 janvier, elles auront"],
+ [11.1,13.2,"moins de trois *semaines*."],
+ [13.7,16.9,"kali vous dit qui voir, et *pourquoi*."]
+];
+function setCap(t){
+ let html='';
+ for(const [a,b,txt] of CAPS){
+  if(t<a||t>b+.3) continue;
+  const ws=txt.split(' '), out=cl((t-b)/.3);
+  html=ws.map((w,i)=>{
+   const p=oc(prog(t,a+i*.08,.24)), key=w.includes('*'), word=w.replace(/\*/g,''), m=word.match(/^(.*?)([.,:]?)$/);
+   const u=key?`<u style="width:${100*oc(prog(t,a+ws.length*.08+.08,.4))}%"></u>`:'';
+   return `<span style="opacity:${p*(1-out)};transform:translateY(${(1-p)*22}px)"><span style="position:relative">${m[1]}${u}</span>${m[2]}</span>`;
+  }).join(' ');
+ }
+ $('cap').innerHTML=html;
+}
+// Les plans montent du bas et repartent vers le haut, comme des feuillets d'éphéméride.
+function plan(id,t,a,b){
+ const el=$(id), pin=oc(prog(t,a,.6)), pout=io(prog(t,b-.45,.45));
+ el.style.opacity=pin*(1-pout);
+ el.style.transform=`translate(-50%,calc(-50% + ${(1-pin)*140 - pout*160}px)) rotate(${(1-pin)*2.5 - pout*2}deg)`;
+}
+function render(t){
+ // 1. le semainier s'allume jour par jour, le compteur suit
+ plan('s1',t,-1,4.7);
+ const k=cl((t-0.5)/3.2)*7;
+ document.querySelectorAll('.j').forEach((j,i)=>{const on=k>i+.5; j.className='j'+(on?' on':''); j.style.transform=`scale(${1+.08*Math.sin(Math.PI*cl(k-i-.5))})`;});
+ $('cpt').textContent=fr(13164*io(cl((t-0.5)/3.4)));
+ // 2. le tableau : les rangées entrent par la droite, l'une après l'autre
+ plan('s2',t,4.5,9.1);
+ document.querySelectorAll('#s2 .row').forEach((r,i)=>{const q=oc(prog(t,5.0+i*.45,.55)); r.style.opacity=q; r.style.transform=`translateX(${(1-q)*120}px)`;
+  const s=r.querySelector('small'), z=oc(prog(t,6.6+i*.3,.35)); s.style.opacity=z; s.style.transform=`scale(${.8+.2*z})`;});
+ // 3. la frise : la bande des premières semaines se déroule, le repère avance jusqu'au 4 janvier
+ plan('s3',t,8.9,13.9);
+ const bw=io(prog(t,9.4,1.0)); $('bande').style.width=(bw*62)+'%';
+ const x=4+io(prog(t,10.2,2.0))*(36.6-4); $('mk').style.left=x+'%'; $('mkl').style.left='36.6%';
+ $('mkl').innerHTML='lundi 4 janvier<small>17 jours</small>'; const ml=oc(prog(t,11.9,.4)); $('mkl').style.opacity=ml; $('mkl').style.transform=`translate(-50%,${(1-ml)*14}px)`;
+ $('bandel').style.opacity=oc(prog(t,9.6,.5));
+ document.querySelectorAll('#choix span').forEach((c,i)=>{const q=oc(prog(t,11.0+i*.22,.4)); c.style.opacity=q; c.style.transform=`translateY(${(1-q)*18}px)`;});
+ // 4. la fiche : la note se remplit, les raisons arrivent
+ plan('s4',t,13.6,17.6);
+ const nv=84*io(prog(t,14.1,1.1)); $('nt').textContent=Math.round(nv); $('arc').style.strokeDashoffset=314.16*(1-nv/100);
+ document.querySelectorAll('.rs').forEach((r,i)=>{const q=oc(prog(t,14.6+i*.35,.45)); r.style.opacity=q; r.style.transform=`translateY(${(1-q)*20}px)`;});
+ // la fin : les cases noires surgissent en vague diagonale, puis se retirent dans le même ordre sur le logo
+ document.querySelectorAll('#damier i').forEach((c,i)=>{const col=i%6,row=Math.floor(i/6),d=(col+row)*.045;
+  const a=io(prog(t,17.3+d,.32)), r=io(prog(t,18.1+d,.32)); c.style.transform=`scale(${a*(1-r)*1.02})`; c.style.borderRadius=`${(1-a+r)*40}%`;});
+ $('fin').style.opacity=t>18.0?1:0;
+ const lg=oc(prog(t,18.4,.6)), L=$('logo'); L.style.opacity=lg; L.style.transform=`translate(-50%,-50%) scale(${.96+.04*lg})`;
+ const ct=oc(prog(t,18.9,.6)), C=$('cta'); C.style.opacity=ct; C.style.transform=`translateY(${(1-ct)*22}px)`;
+ $('ctau').style.width=100*oc(prog(t,19.4,.5))+'%';
+ setCap(t);
+}
+window.render=render;
+</script>
+</body></html>

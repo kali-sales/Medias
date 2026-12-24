@@ -17,7 +17,7 @@ async def main():
     errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(url)
     if fmt=='v': await pg.evaluate("document.body.classList.add('v')")
-    await pg.wait_for_function("document.querySelector('#logo svg') && document.fonts.status==='loaded'")
+    await pg.wait_for_function("document.querySelector('#logo svg') && document.fonts.status==='loaded' && !document.querySelector('[data-ia]:empty')")
     await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(300)
     if mode=='apercu':
       os.makedirs('apercu', exist_ok=True)
