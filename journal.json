@@ -93,7 +93,7 @@
    "alt": "Une fenêtre de dossier « Prospection » avec sept fichiers : prospects.xlsx, prospects_v2.xlsx, prospects_FINAL.xlsx, prospects_FINAL_v2.xlsx, prospects_FINAL_corrigé.xlsx, prospects_FINAL_corrigé (1).xlsx modifié hier à 22 h 47 et NE PAS TOUCHER_prospects.xlsx modifié ce matin à 7 h 58. Une boîte de dialogue demande « Quelle version garder ? La mienne ou la sienne ». Titre : Le bon fichier de prospects, c'est lequel ? Une seule version fait foi. En théorie. Logo kali sales.",
    "texte": "« prospects_FINAL_corrigé (1).xlsx »\n\nSi ce nom de fichier vous rappelle quelque chose, vous n'êtes pas le seul. Un fichier, un tableur et Google Maps : ça ne coûte presque rien le premier mois. Ensuite, le coût se cache dans la copie que chacun garde, les notes recopiées le soir et l'ordre des arrêts refait chaque matin.\n\nAvant de changer d'outil, mesurez-le sur une semaine, chronomètre en main :\n1. Le temps pour trouver qui voir.\n2. Le temps pour ordonner la tournée.\n3. Les visites perdues : porte fermée, gérant changé, adresse fausse.\n4. La saisie du soir.\n\nAdditionnez, comptez chaque visite perdue au temps d'une visite, puis multipliez par vos semaines de terrain et par votre coût horaire chargé. C'est le budget réel de votre méthode actuelle.\n\nSeul avec une trentaine de clients fidèles ? Votre tableur suffit sans doute.\n\nNotre guide, avec les limites de chaque outil et leurs sources : kali-sales.fr/guides/prospection-fichier-tableur-google-maps\n\nDemander une démo : kali-sales.fr/demo\n\n#prospection #venteterrain",
    "buffer": "6b2c67b7fd474052d2911251",
-   "statut": "repris pour la semaine du 28 décembre : brouillon créé dans Buffer le 24 décembre"
+   "statut": "repris pour la semaine du 28 décembre (brouillon du 24 décembre) ; validé, publié sur LinkedIn le 24 décembre à 8 h 30"
   },
   {
    "semaine": "2026-12-21",
@@ -132,7 +132,7 @@
    "titre": "Sans réseau, la visite continue",
    "texte": "Sous-sol, zone d'activité, plus une barre de réseau.\nEt la fiche du client qui ne charge plus, devant lui.\n\nLe réseau tombe toujours au mauvais endroit. La note finit alors sur un carnet, à recopier le soir, quand on y pense.\n\nDans kali, la journée se charge le matin : ouvrez l'application avec du réseau, et la tournée du jour, ses fiches et l'agenda restent sur le téléphone. En zone blanche, la fiche s'ouvre quand même.\n\nVos notes se gardent sur le téléphone et partent dès que le réseau revient, kali ouverte. Rien à synchroniser. Une visite notée hors réseau compte dans vos chiffres du jour comme les autres.\n\nkali s'installe depuis le navigateur, sur iPhone comme sur Android, sans passer par un store.\n\nDemander une démo : kali-sales.fr/demo\n\n#venteterrain",
    "buffer": "6b2c67b83bd26f9f130ac0ac",
-   "statut": "repris pour la semaine du 28 décembre : brouillon créé dans Buffer le 24 décembre"
+   "statut": "repris pour la semaine du 28 décembre (brouillon du 24 décembre) ; validé, programmé sur LinkedIn le lundi 28 décembre à 8 h 30"
   },
   {
    "semaine": "2026-12-28",
@@ -145,7 +145,59 @@
    "titre": "Application commerciale hors ligne : travailler sans réseau en tournée",
    "texte": "En zone blanche, la fiche du client s'ouvre quand même et vos notes se gardent sur le téléphone. Elles partent dès que le réseau revient, et la visite compte dans vos chiffres du jour.\n\nDemander une démo : kali-sales.fr",
    "buffer": "6b2c67b8b187c1e57c8a1022",
-   "statut": "repris pour la semaine du 28 décembre : brouillon créé dans Buffer le 24 décembre"
+   "statut": "repris pour la semaine du 28 décembre (brouillon du 24 décembre) ; validé, publié sur YouTube le 24 décembre à 8 h 30"
+  },
+  {
+   "semaine": "2026-12-28",
+   "jour": "2026-12-29",
+   "compte": "linkedin",
+   "pilier": "Le secteur a bougé",
+   "sujet": "La semaine avant Noël, les registres n'ont pas ralenti : 13 164 créations publiées (12 248 la semaine d'avant), 7 268 sociétés au changement de direction (6 348), 771 ventes et cessions de fonds (733), du 17 au 23 décembre ; le 4 janvier, ces entreprises auront moins de trois semaines : la liste de rentrée ; chiffres du catalogue kali lus le 24 décembre 2026 (BODACC, France métropolitaine, annonces du 17 au 23 décembre ; semaine d'avant du 10 au 16)",
+   "accroche": "13 164 créations publiées la semaine avant Noël.",
+   "visuel": "2026-12/registres-semaine-noel.png (trois relevés empilés, chacun son grand chiffre, la créations en orange, et sa paire de barres : semaine d'avant en gris, celle-ci en noir ; pastille de hausse en pourcentage)",
+   "alt": "La semaine avant Noël, les registres n'ont pas ralenti. Du 17 au 23 décembre 2026, France métropolitaine. Créations publiées : 13 164, contre 12 248 du 10 au 16 décembre (en hausse de 7 %). Sociétés qui ont changé de direction : 7 268, contre 6 348 (en hausse de 14 %). Ventes et cessions de fonds : 771, contre 733 (en hausse de 5 %). Chaque chiffre a deux barres : la semaine d'avant en gris, celle-ci en noir. Source : BODACC (DILA), annonces lues par le catalogue kali. Logo kali sales.",
+   "texte": "13 164 créations publiées la semaine avant Noël.\n\nDu 17 au 23 décembre, le BODACC a publié 13 164 créations d'entreprises en France métropolitaine, d'après le catalogue kali. Sur les mêmes sept jours, 7 268 sociétés ont changé de direction et 771 ventes et cessions de fonds sont parues. Les trois chiffres dépassent ceux de la semaine d'avant.\n\nFin décembre, on prospecte moins. Les registres, eux, n'ont pas ralenti.\n\nLe lundi 4 janvier, ces entreprises nées avant Noël auront moins de trois semaines. Leurs premiers fournisseurs ne sont pas encore tous choisis. Avant de reprendre la route, regardez lesquelles sont dans votre secteur : c'est votre liste de rentrée.\n\nkali lit ces annonces chaque jour et met en haut de votre liste celles qui ressemblent à vos clients, avec la raison et la date.\n\nDemander une démo : kali-sales.fr/demo\n\n#BODACC #prospection",
+   "buffer": "6b2d695e61e424a9f8afe3bc",
+   "statut": "brouillon créé dans Buffer le 24 décembre"
+  },
+  {
+   "semaine": "2026-12-28",
+   "jour": "2026-12-29",
+   "compte": "youtube",
+   "pilier": "Le secteur a bougé",
+   "sujet": "Même thème en Short : semainier du 17 au 23 décembre qui s'allume avec le compteur des créations, tableau des trois chiffres, frise des premières semaines d'une entreprise créée le 18 décembre jusqu'au lundi 4 janvier, fiche fictive (atelier de menuiserie, Tours) et ses raisons datées",
+   "accroche": "Entreprises créées en décembre : qui prospecter en janvier",
+   "visuel": "2026-12/registres-semaine-noel-vertical.mp4 (20,5 s ; musique la majeur 104 à la noire, boîte à musique et orgue ; plans qui montent comme des feuillets ; fin en damier de jours qui se retourne)",
+   "titre": "Entreprises créées en décembre : qui prospecter en janvier",
+   "texte": "Du 17 au 23 décembre 2026, le BODACC a publié 13 164 créations d'entreprises en France métropolitaine, et 7 268 sociétés ont changé de direction. kali lit ces annonces chaque jour et met en haut de votre liste celles qui ressemblent à vos clients, avec la raison et la date.\n\nDemander une démo : kali-sales.fr",
+   "buffer": "6b2d695ea2e9933895feb226",
+   "statut": "brouillon créé dans Buffer le 24 décembre"
+  },
+  {
+   "semaine": "2026-12-28",
+   "jour": "2026-12-31",
+   "compte": "linkedin",
+   "pilier": "Dans kali",
+   "sujet": "Training, l'exercice « Passer le barrage » : l'accueil qui filtre (« C'est à quel sujet ? »), un faux prospect joué par kali intelligence, la note sur 100 en quatre critères de 25 points avec leur raison et « À retenir », rejouer et comparer ses séances",
+   "accroche": "Au téléphone, c'est souvent l'accueil qui décroche, pas le gérant.",
+   "visuel": "2026-12/barrage-training-paysage.mp4 (23 s : appel sortant vers l'accueil, objectif « Passer le barrage » avec un prospect inventé (cabinet d'architectes, Rennes), appel sous-titré, score 25 sur 100 et sa grille, deuxième essai à 75 ; musique do majeur 86 à la noire balancée, piano, contrebasse, balais ; plans qui arrivent de loin ; fin en onde de voix)",
+   "titre": "Le barrage, répété avant le vrai appel",
+   "texte": "Au téléphone, c'est souvent l'accueil qui décroche, pas le gérant.\n\nEt la question tombe : « C'est à quel sujet ? » Si la réponse est votre offre, l'appel se termine sur un « Envoyez un e-mail, je transmettrai ».\n\nLe barrage se travaille, mais pas sur un vrai prospect. Dans kali, Training met un faux prospect au bout du fil, joué par kali intelligence. Vous choisissez ce que vous travaillez : passer le barrage, l'appel à froid, la découverte, les objections ou le closing.\n\nAprès l'appel, vous recevez une note sur 100 : quatre critères de 25 points, chacun avec sa raison, et la phrase à retenir pour la prochaine fois. Pour le barrage : vous présenter, donner une raison qui concerne le gérant, faire de l'accueil un allié, et repartir au moins avec un moment pour rappeler.\n\nRejouez, et comparez vos séances. Le vrai appel, lui, ne se rejoue pas.\n\nDemander une démo : kali-sales.fr/demo\n\n#prospection #venteterrain",
+   "buffer": "6b2d695f17c09749fe13402b",
+   "statut": "brouillon créé dans Buffer le 24 décembre"
+  },
+  {
+   "semaine": "2026-12-28",
+   "jour": "2026-12-31",
+   "compte": "youtube",
+   "pilier": "Dans kali",
+   "sujet": "Même vidéo Training (le barrage), format Short",
+   "accroche": "Passer le barrage de l'accueil au téléphone : s'entraîner avant d'appeler",
+   "visuel": "2026-12/barrage-training-vertical.mp4",
+   "titre": "Passer le barrage de l'accueil au téléphone : s'entraîner avant d'appeler",
+   "texte": "Dans kali, Training met un faux prospect au bout du fil : vous vous entraînez à passer le barrage de l'accueil, puis vous recevez une note sur 100, chaque point gagné ou perdu expliqué. Rejouez et comparez vos séances.\n\nDemander une démo : kali-sales.fr",
+   "buffer": "6b2d695f9b795f9a8dba99f4",
+   "statut": "brouillon créé dans Buffer le 24 décembre"
   }
  ]
 }
