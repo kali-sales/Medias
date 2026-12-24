@@ -83,7 +83,7 @@
    "buffer": "6b1af3baabecacc767ad759b"
   },
   {
-   "semaine": "2026-12-21",
+   "semaine": "2026-12-28",
    "jour": "2026-12-21",
    "compte": "linkedin",
    "pilier": "Terrain",
@@ -92,8 +92,8 @@
    "visuel": "2026-12/fichiers-prospects-versions.png (humour : dossier « Prospection » avec sept versions du fichier de prospects et une boîte « Quelle version garder ? La mienne, la sienne »)",
    "alt": "Une fenêtre de dossier « Prospection » avec sept fichiers : prospects.xlsx, prospects_v2.xlsx, prospects_FINAL.xlsx, prospects_FINAL_v2.xlsx, prospects_FINAL_corrigé.xlsx, prospects_FINAL_corrigé (1).xlsx modifié hier à 22 h 47 et NE PAS TOUCHER_prospects.xlsx modifié ce matin à 7 h 58. Une boîte de dialogue demande « Quelle version garder ? La mienne ou la sienne ». Titre : Le bon fichier de prospects, c'est lequel ? Une seule version fait foi. En théorie. Logo kali sales.",
    "texte": "« prospects_FINAL_corrigé (1).xlsx »\n\nSi ce nom de fichier vous rappelle quelque chose, vous n'êtes pas le seul. Un fichier, un tableur et Google Maps : ça ne coûte presque rien le premier mois. Ensuite, le coût se cache dans la copie que chacun garde, les notes recopiées le soir et l'ordre des arrêts refait chaque matin.\n\nAvant de changer d'outil, mesurez-le sur une semaine, chronomètre en main :\n1. Le temps pour trouver qui voir.\n2. Le temps pour ordonner la tournée.\n3. Les visites perdues : porte fermée, gérant changé, adresse fausse.\n4. La saisie du soir.\n\nAdditionnez, comptez chaque visite perdue au temps d'une visite, puis multipliez par vos semaines de terrain et par votre coût horaire chargé. C'est le budget réel de votre méthode actuelle.\n\nSeul avec une trentaine de clients fidèles ? Votre tableur suffit sans doute.\n\nNotre guide, avec les limites de chaque outil et leurs sources : kali-sales.fr/guides/prospection-fichier-tableur-google-maps\n\nDemander une démo : kali-sales.fr/demo\n\n#prospection #venteterrain",
-   "buffer": null,
-   "statut": "à créer en brouillon dans Buffer : l'envoi des médias à Buffer est refusé (connecteur à reconnecter), 17 décembre"
+   "buffer": "6b2c67b7fd474052d2911251",
+   "statut": "repris pour la semaine du 28 décembre : brouillon créé dans Buffer le 24 décembre"
   },
   {
    "semaine": "2026-12-21",
@@ -106,7 +106,7 @@
    "alt": "12 001 créations publiées au BODACC en sept jours, du 7 au 13 décembre 2026, France métropolitaine. Cercles par ville : Paris 1 448, Marseille 229, Toulouse 160, Lyon 149, Nice 115, Montpellier 91. 12 396 la semaine d'avant. Source : BODACC (DILA), lu par le catalogue kali. Logo kali sales.",
    "texte": "12 001 créations publiées au BODACC en sept jours.\n\nC'est ce que le BODACC a publié du 7 au 13 décembre en France métropolitaine, d'après le catalogue kali. Paris en compte 1 448, Marseille 229, Toulouse 160, Lyon 149, Nice 115, Montpellier 91. La semaine d'avant : 12 396.\n\nUne entreprise qui vient de naître choisit ses fournisseurs dans les premières semaines : ses contrats, son assurance, son expert-comptable, son terminal de paiement. Passer la voir maintenant, c'est arriver pendant qu'elle choisit encore.\n\nkali lit ces annonces chaque jour et met en haut de votre liste celles qui ressemblent à vos clients, avec la raison et la date.\n\nCombien de ces 12 001 créations sont dans votre secteur ?\n\nDemander une démo : kali-sales.fr/demo\n\n#BODACC #prospection",
    "buffer": null,
-   "statut": "à créer en brouillon dans Buffer : l'envoi des médias à Buffer est refusé (connecteur à reconnecter), 17 décembre"
+   "statut": "abandonné le 24 décembre : chiffres du 7 au 13 décembre périmés, jamais publié ; à remplacer par des chiffres frais"
   },
   {
    "semaine": "2026-12-21",
@@ -119,10 +119,10 @@
    "titre": "Créations d'entreprises par ville : qui prospecter en premier",
    "texte": "Du 7 au 13 décembre 2026, 12 001 créations ont été publiées au BODACC en France métropolitaine, dont 1 448 à Paris, 229 à Marseille et 160 à Toulouse. kali lit ces annonces chaque jour et met en haut de votre liste celles qui ressemblent à vos clients.\n\nDemander une démo : kali-sales.fr",
    "buffer": null,
-   "statut": "à créer en brouillon dans Buffer : l'envoi des médias à Buffer est refusé (connecteur à reconnecter), 17 décembre"
+   "statut": "abandonné le 24 décembre : chiffres du 7 au 13 décembre périmés, jamais publié ; à remplacer par des chiffres frais"
   },
   {
-   "semaine": "2026-12-21",
+   "semaine": "2026-12-28",
    "jour": "2026-12-24",
    "compte": "linkedin",
    "pilier": "Dans kali",
@@ -131,11 +131,11 @@
    "visuel": "2026-12/hors-reseau-paysage.mp4 (23 s : barres de réseau qui tombent, fiche d'une imprimerie à Clermont-Ferrand hors ligne, note en attente d'envoi, visites 4 puis 5, réseau revenu et note envoyée ; musique mi mineur 92 à la noire, nappe filtrée et cloches ; fin en quatre barres noires)",
    "titre": "Sans réseau, la visite continue",
    "texte": "Sous-sol, zone d'activité, plus une barre de réseau.\nEt la fiche du client qui ne charge plus, devant lui.\n\nLe réseau tombe toujours au mauvais endroit. La note finit alors sur un carnet, à recopier le soir, quand on y pense.\n\nDans kali, la journée se charge le matin : ouvrez l'application avec du réseau, et la tournée du jour, ses fiches et l'agenda restent sur le téléphone. En zone blanche, la fiche s'ouvre quand même.\n\nVos notes se gardent sur le téléphone et partent dès que le réseau revient, kali ouverte. Rien à synchroniser. Une visite notée hors réseau compte dans vos chiffres du jour comme les autres.\n\nkali s'installe depuis le navigateur, sur iPhone comme sur Android, sans passer par un store.\n\nDemander une démo : kali-sales.fr/demo\n\n#venteterrain",
-   "buffer": null,
-   "statut": "à créer en brouillon dans Buffer : l'envoi des médias à Buffer est refusé (connecteur à reconnecter), 17 décembre"
+   "buffer": "6b2c67b83bd26f9f130ac0ac",
+   "statut": "repris pour la semaine du 28 décembre : brouillon créé dans Buffer le 24 décembre"
   },
   {
-   "semaine": "2026-12-21",
+   "semaine": "2026-12-28",
    "jour": "2026-12-24",
    "compte": "youtube",
    "pilier": "Dans kali",
@@ -144,8 +144,8 @@
    "visuel": "2026-12/hors-reseau-vertical.mp4",
    "titre": "Application commerciale hors ligne : travailler sans réseau en tournée",
    "texte": "En zone blanche, la fiche du client s'ouvre quand même et vos notes se gardent sur le téléphone. Elles partent dès que le réseau revient, et la visite compte dans vos chiffres du jour.\n\nDemander une démo : kali-sales.fr",
-   "buffer": null,
-   "statut": "à créer en brouillon dans Buffer : l'envoi des médias à Buffer est refusé (connecteur à reconnecter), 17 décembre"
+   "buffer": "6b2c67b8b187c1e57c8a1022",
+   "statut": "repris pour la semaine du 28 décembre : brouillon créé dans Buffer le 24 décembre"
   }
  ]
 }
