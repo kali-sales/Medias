@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<!-- Image « Les coulisses » de la semaine du 4 janvier 2027 (post du lundi 4), avec humour : le même filtre « Plombiers »
+     écrit en code de 2008, une liste pleine fin décembre, plus personne début janvier (une touffe d'herbe sèche traverse
+     l'écran vide) ; en bas, la fiche kali qui garde les deux codes. Codes : Insee, NAF 2025 en vigueur au 1er janvier 2027,
+     43.22A (Travaux d'installation d'eau et de gaz en tous locaux) devenu 43.22G (table de passage reprise dans
+     site/src/donnees/naf-2025.js du dépôt kali-sales/project). Exemple fictif, aucune vraie entreprise. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#fff;color:#0B0B0B;font-family:G;padding:68px 72px 56px;display:flex;flex-direction:column;overflow:hidden}
+.sur{font:700 25px G;color:#626262}
+h1{font:800 62px/1.08 J;letter-spacing:-.025em;margin-top:16px}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em u{position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:.06em;background:#FFC24B}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.ec{border:1px solid #E5E5E5;border-radius:26px;padding:22px 24px 24px;box-shadow:0 18px 44px rgba(11,11,11,.07);height:650px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.date{font:700 21px G;color:#626262}
+.filtre{display:flex;align-items:center;gap:10px;margin-top:14px;border:1px solid #E5E5E5;border-radius:999px;padding:10px 16px;font:700 21px G;width:max-content}
+.filtre svg{width:22px;height:22px}
+.filtre small{font:500 19px G;color:#626262}
+.compte{font:800 30px J;margin-top:16px}
+.lst{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.li{display:flex;align-items:center;gap:12px;background:#F7F7F7;border-radius:14px;padding:12px 14px}
+.li i{width:34px;height:34px;border-radius:10px;background:#0B0B0B;flex:none;display:grid;place-items:center}
+.li i svg{width:20px;height:20px}
+.li span{display:block;height:12px;border-radius:6px;background:#D6D6D6}
+.li div{flex:1;display:flex;flex-direction:column;gap:7px}
+.vide{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding-bottom:40px}
+.vide b{font:800 64px/1 J;color:#FF6B2C}
+.vide p{font:500 20px/1.35 G;color:#626262;margin-top:10px}
+.sol{position:absolute;left:24px;right:24px;top:380px;height:2px;background:#EDEDED}
+.touffe{position:absolute;left:170px;top:262px;width:140px;height:120px}
+.vent{position:absolute;left:44px;top:300px;width:110px;height:60px}
+.fiche{margin-top:26px;border:1px solid #E5E5E5;border-radius:26px;padding:24px 28px;box-shadow:0 18px 44px rgba(11,11,11,.07);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.fiche .t{font:800 30px/1.15 J}
+.fiche .t small{display:block;font:500 20px G;color:#626262;margin-top:6px}
+.codes{display:flex;gap:10px;flex:none}
+.code{border-radius:16px;padding:12px 16px;background:#F2F2F2;text-align:center}
+.code b{display:block;font:800 30px J;letter-spacing:-.01em}
+.code span{font:500 17px G;color:#626262}
+.code.n{background:#FFF3EC}
+.code.n b{color:#FF6B2C}
+.pied{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.logo{height:46px;width:auto;flex:none}.pied span{font:500 19px/1.35 G;color:#626262;text-align:right}
+</style></head><body>
+<p class="sur">Nomenclature d’activités : la NAF 2025 depuis le 1<sup style="font-size:.62em">er</sup> janvier 2027</p>
+<h1>Les plombiers n’ont pas disparu. <em>Leur code, si<u></u></em><span style="margin-left:-.06em">.</span></h1>
+<div class="duo">
+ <div class="ec">
+  <div class="date">Fin décembre</div>
+  <div class="filtre"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Plombiers <small>43.22A</small></div>
+  <div class="compte">Une liste pleine</div>
+  <div class="lst" id="lst"></div>
+ </div>
+ <div class="ec">
+  <div class="date">Début janvier</div>
+  <div class="filtre"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Plombiers <small>43.22A</small></div>
+  <svg class="vent" viewBox="0 0 110 60" fill="none" stroke="#C9C9C9" stroke-width="4" stroke-linecap="round"><path d="M6 14h62M22 30h78M10 46h50"/></svg>
+  <svg class="touffe" id="touffe" viewBox="0 0 140 120" fill="none" stroke-linecap="round"></svg>
+  <div class="sol"></div>
+  <div class="vide"><b>0 résultat</b><p>Aucune entreprise ne correspond<br>à votre recherche.</p></div>
+ </div>
+</div>
+<div class="fiche">
+ <div class="t">Plomberie, quatre salariés<small>Dans kali : les deux codes gardés, vos cibles inchangées</small></div>
+ <div class="codes"><div class="code"><b>43.22A</b><span>2008</span></div><div class="code n"><b>43.22G</b><span>2025</span></div></div>
+</div>
+<div class="pied">{{LOGO}}<span>Source : Insee, NAF 2025 et sa table de passage.<br>Exemple fictif.</span></div>
+<script>
+const cle='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.6-.6-2.5z"/></svg>';
+let g=7;const rnd=()=>(g=(g*16807)%2147483647)/2147483647;let tf='';
+for(let i=0;i<46;i++){const a=rnd()*6.283,r1=8+rnd()*44,b=a+1+rnd()*2.4,r2=10+rnd()*46,cx=70,cy=62;
+ const x1=cx+r1*Math.cos(a),y1=cy+r1*Math.sin(a),x2=cx+r2*Math.cos(b),y2=cy+r2*Math.sin(b),qx=cx+(rnd()-.5)*60,qy=cy+(rnd()-.5)*60;
+ tf+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${i%3?'#9A9A9A':'#6E6E6E'}" stroke-width="${(1.6+rnd()*1.8).toFixed(1)}"/>`;}
+document.getElementById('touffe').innerHTML=tf;
+const L=[[78,52],[64,40],[84,58],[58,46],[72,36],[66,50],[80,44]];
+document.getElementById('lst').innerHTML=L.map(([a,b])=>`<div class="li"><i>${cle}</i><div><span style="width:${a}%"></span><span style="width:${b}%;background:#E8E8E8"></span></div></div>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<!-- Image « Le secteur a bougé » de la semaine du 4 janvier 2027 (post du mardi 5). Chiffres du catalogue kali lus le
+     31 décembre 2026 (table public.annonces, type « vente », BODACC, France métropolitaine) : 679 annonces de ventes et
+     cessions de fonds parues du 24 au 30 décembre 2026, en quatre jours de parution (24, 26, 28 et 30 décembre) ; par
+     département : Paris 44, Rhône 28, Var 27, Bouches-du-Rhône 25, Nord 22, Hauts-de-Seine 22, Savoie 21.
+     Un trousseau : chaque clé est un département, sa tige a la longueur de son nombre d'annonces. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#fff;color:#0B0B0B;font-family:G;padding:72px 72px 56px;display:flex;flex-direction:column;overflow:hidden}
+.sur{font:700 25px G;color:#626262}
+.n{font:800 210px/0.95 J;letter-spacing:-.05em;color:#FF6B2C;margin-top:20px;font-variant-numeric:tabular-nums}
+h1{font:800 50px/1.12 J;letter-spacing:-.02em;margin-top:10px}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em u{position:absolute;left:0;right:0;bottom:-.02em;height:.12em;border-radius:.06em;background:#FFC24B}
+.trousseau{position:relative;margin-top:50px;height:640px}
+.trousseau svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pied{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.logo{height:46px;width:auto;flex:none}.pied span{font:500 19px/1.35 G;color:#626262;text-align:right}
+</style></head><body>
+<p class="sur">Du 24 au 30 décembre 2026, France métropolitaine</p>
+<div class="n">679</div>
+<h1>ventes et cessions de fonds publiées <em>entre Noël et le Nouvel An<u></u></em><span style="margin-left:-.06em">.</span></h1>
+<div class="trousseau"><svg id="t" viewBox="0 0 936 640"></svg></div>
+<div class="pied">{{LOGO}}<span>Source : BODACC (DILA), annonces lues par le catalogue<br>kali ; quatre jours de parution sur la semaine.</span></div>
+<script>
+const D=[["Paris",44],["Rhône",28],["Var",27],["Bouches-du-Rhône",25],["Nord",22],["Hauts-de-Seine",22],["Savoie",21]];
+const ns='http://www.w3.org/2000/svg';
+const rx=70, ry=320, R=52; // l'anneau
+let s=`<circle cx="${rx}" cy="${ry}" r="${R}" fill="none" stroke="#0B0B0B" stroke-width="10"/>`;
+const y0=24, pas=(640-48)/(D.length-1), max=44, L0=250, L1=640; // longueur des tiges
+D.forEach(([nom,v],i)=>{
+ const y=y0+i*pas, x0=rx+R+44; // la tête de la clé
+ const len=L1*v/max; // la tige, proportionnelle
+ const ax=rx+R*Math.cos(Math.atan2(y-ry,x0-rx)), ay=ry+R*Math.sin(Math.atan2(y-ry,x0-rx));
+ const c=i===0?'#FF6B2C':'#0B0B0B';
+ s+=`<path d="M${ax} ${ay} L${x0-22} ${y}" stroke="#0B0B0B" stroke-width="6" stroke-linecap="round"/>`;
+ s+=`<circle cx="${x0}" cy="${y}" r="26" fill="${c}"/><circle cx="${x0}" cy="${y}" r="9" fill="#fff"/>`;
+ const xs=x0+24, xe=xs+len;
+ s+=`<rect x="${xs}" y="${y-8}" width="${len}" height="16" rx="3" fill="${c}"/>`;
+ // le panneton : trois dents au bout de la tige
+ s+=`<path d="M${xe-46} ${y+8} v12 h10 v-6 h10 v10 h10 v-8 h10 v-8 z" fill="${c}"/>`;
+ s+=`<text x="${xs+4}" y="${y-18}" font-family="G" font-weight="500" font-size="22" fill="#626262">${nom}</text>`;
+ s+=`<text x="${xe+16}" y="${y+10}" font-family="J" font-weight="800" font-size="34" fill="${c}">${v}</text>`;
+});
+document.getElementById('t').innerHTML=s;
+</script>
+</body></html>

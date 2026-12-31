@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Short « 679 fonds ont changé de mains » (semaine du 4 janvier 2027, Le secteur a bougé ; 20,5 s, vertical seul, body.v).
+     Rendu image par image : render(t). Chiffres du catalogue kali lus le 31 décembre 2026 (BODACC, France métropolitaine,
+     annonces de ventes et cessions de fonds du 24 au 30 décembre 2026) : 679 en tout ; par jour de parution 24 déc. 234,
+     26 déc. 83, 28 déc. 204, 30 déc. 158 ; par département Paris 44, Rhône 28, Var 27, Bouches-du-Rhône 25, Nord 22.
+     La fiche (garage, Chambéry) est fictive. Ce qu'elle montre suit kali-sales.fr/fonctionnalites/signaux : une reprise fait
+     monter la note, les raisons sont écrites et datées. Plans qui pivotent comme une clé dans sa serrure ; fin en trou de
+     serrure qui se ferme sur le noir puis s'ouvre sur le logo. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:#FFFFFF;color:#0B0B0B;font-family:G}
+body{--W:1920px;--H:1080px;--cy:430px;--cardW:1100px;--u:1.2;--capY:860px;--cap:52px}
+body.v{--W:1080px;--H:1920px;--cy:790px;--cardW:960px;--u:1.32;--capY:1480px;--cap:60px}
+.sc{position:absolute;left:50%;top:var(--cy);width:var(--cardW);transform:translate(-50%,-50%);opacity:0;transform-origin:50% 120%}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:calc(28px*var(--u));padding:calc(34px*var(--u));box-shadow:0 24px 60px rgba(11,11,11,.10)}
+.lab{display:flex;justify-content:space-between;align-items:center;font:500 calc(22px*var(--u)) G;color:#626262}
+.lab b{color:#0B0B0B;font:700 calc(26px*var(--u)) J}
+/* 1. la pancarte de la porte */
+#s1{text-align:center;height:calc(560px*var(--u))}
+#fil{position:absolute;left:50%;top:0;width:calc(300px*var(--u));height:calc(150px*var(--u));transform:translateX(-50%)}
+#clou{position:absolute;left:50%;top:calc(-10px*var(--u));width:calc(26px*var(--u));height:calc(26px*var(--u));border-radius:50%;background:#0B0B0B;transform:translateX(-50%)}
+#pancarte{position:absolute;left:50%;top:calc(140px*var(--u));width:calc(620px*var(--u));height:calc(300px*var(--u));margin-left:calc(-310px*var(--u));perspective:1600px}
+.face{position:absolute;inset:0;border-radius:calc(30px*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;border:calc(6px*var(--u)) solid #0B0B0B}
+.face b{font:800 calc(86px*var(--u))/1 J;letter-spacing:-.02em}
+.face small{font:500 calc(28px*var(--u)) G;color:#626262;margin-top:calc(14px*var(--u))}
+#av{background:#fff}
+#ar{background:#0B0B0B;color:#fff;transform:rotateY(180deg)}
+#ar b{font-size:calc(66px*var(--u));line-height:1.08}
+#ar small{color:#FFC24B}
+/* 2. le compteur et les jours de parution */
+#n2{font:800 calc(230px*var(--u))/1 J;letter-spacing:-.05em;color:#FF6B2C;font-variant-numeric:tabular-nums;margin-top:calc(10px*var(--u))}
+#s2 .sous{font:700 calc(30px*var(--u))/1.25 J}
+.jours{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(14px*var(--u));margin-top:calc(28px*var(--u))}
+.jo{border-radius:calc(18px*var(--u));background:#F7F7F7;padding:calc(18px*var(--u)) calc(14px*var(--u));text-align:center}
+.jo span{display:block;font:500 calc(21px*var(--u)) G;color:#626262}
+.jo b{display:block;font:800 calc(46px*var(--u))/1.1 J;margin-top:6px;font-variant-numeric:tabular-nums}
+.jo.on{background:#0B0B0B;color:#fff}.jo.on span{color:#C9C9C9}
+/* 3. les clés par département */
+.cle{display:grid;grid-template-columns:calc(56px*var(--u)) 1fr;align-items:center;gap:calc(16px*var(--u));margin-top:calc(22px*var(--u))}
+.cle .t{width:calc(56px*var(--u));height:calc(56px*var(--u));border-radius:50%;background:#0B0B0B;display:grid;place-items:center}
+.cle .t i{width:40%;height:40%;border-radius:50%;background:#fff}
+.cle .d{font:500 calc(24px*var(--u)) G;color:#626262}
+.cle .r{display:flex;align-items:center;gap:calc(14px*var(--u));margin-top:4px}
+.cle .tige{height:calc(16px*var(--u));background:#0B0B0B;border-radius:3px;position:relative}
+.cle .tige:after{content:"";position:absolute;right:calc(8px*var(--u));top:100%;width:calc(34px*var(--u));height:calc(12px*var(--u));background:inherit;clip-path:polygon(0 0,100% 0,100% 100%,70% 100%,70% 50%,40% 50%,40% 100%,0 100%)}
+.cle .r b{font:800 calc(40px*var(--u)) J;font-variant-numeric:tabular-nums}
+.cle.un .t,.cle.un .tige{background:#FF6B2C}.cle.un .r b{color:#FF6B2C}
+/* 4. la fiche */
+.pill{display:inline-flex;align-items:center;gap:10px;font:700 calc(21px*var(--u)) G;border-radius:999px;padding:calc(10px*var(--u)) calc(18px*var(--u));background:#FFF3EC;color:#0B0B0B}
+.pill svg{width:1.1em;height:1.1em}
+#s4 h3{font:800 calc(42px*var(--u))/1.15 J;margin-top:calc(20px*var(--u))}
+#s4 .ville{font:500 calc(27px*var(--u)) G;color:#626262;margin-top:6px}
+.jauge{display:flex;align-items:center;gap:calc(20px*var(--u));margin-top:calc(26px*var(--u))}
+.jauge .barre{flex:1;height:calc(18px*var(--u));border-radius:999px;background:#F0F0F0;overflow:hidden}
+.jauge .barre i{display:block;height:100%;border-radius:999px;background:#0B0B0B}
+.jauge b{font:800 calc(58px*var(--u))/1 J;font-variant-numeric:tabular-nums;min-width:calc(150px*var(--u));text-align:right}
+.jauge b small{font:500 calc(22px*var(--u)) G;color:#626262}
+.pq{margin-top:calc(24px*var(--u));font:700 calc(24px*var(--u)) J}
+.rs{display:flex;gap:calc(14px*var(--u));align-items:flex-start;padding:calc(16px*var(--u)) 0;border-top:1px solid #F0F0F0;font:500 calc(25px*var(--u))/1.35 G}
+.rs:first-of-type{margin-top:calc(10px*var(--u))}
+.rs i{flex:none;width:calc(14px*var(--u));height:calc(14px*var(--u));border-radius:50%;background:#FF6B2C;margin-top:.45em}
+.rs i.n{background:#0B0B0B}
+#bulle{margin-top:calc(18px*var(--u));border-radius:calc(22px*var(--u));background:#FFF6E0;padding:calc(22px*var(--u)) calc(24px*var(--u));font:700 calc(30px*var(--u))/1.3 J}
+#bulle small{display:block;font:500 calc(21px*var(--u)) G;color:#626262;margin-bottom:8px}
+#cap{position:absolute;left:6%;right:6%;top:var(--capY);text-align:center;font:700 var(--cap)/1.2 J;letter-spacing:-.01em}
+#cap>span{display:inline-block;margin:0 .13em;position:relative}
+#cap u{position:absolute;left:0;bottom:-.08em;height:.12em;border-radius:.06em;background:#FFC24B}
+/* la fin : un trou de serrure */
+#serrure{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#fin{position:absolute;inset:0;background:#fff;opacity:0;z-index:2}
+#logo{position:absolute;left:50%;top:44%;width:820px;transform:translate(-50%,-50%);opacity:0}
+#logo svg{width:100%;height:auto;display:block}
+#cta{position:absolute;left:0;right:0;top:calc(44% + 160px);text-align:center;opacity:0}
+#cta .a{font:700 calc(48px*var(--u)) J;position:relative;display:inline-block}
+#cta .a u{position:absolute;left:0;bottom:-.06em;height:.12em;border-radius:.06em;background:#FFC24B}
+#cta .b{font:500 calc(30px*var(--u)) G;color:#626262;margin-top:18px}
+</style></head><body class="v">
+<div class="sc" id="s1"><svg id="fil" viewBox="0 0 300 150" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round"><path d="M150 4 L40 146 M150 4 L260 146"/></svg><div id="clou"></div>
+ <div id="pancarte"><div class="face" id="av"><b>Ouvert</b><small>du mardi au samedi</small></div><div class="face" id="ar"><b>Nouveau<br>propriétaire</b><small>depuis décembre</small></div></div></div>
+<div class="sc card" id="s2"><div class="lab"><b>Ventes et cessions de fonds</b><span>BODACC</span></div>
+ <div id="n2">0</div><div class="sous">publiées du 24 au 30 décembre,<br>France métropolitaine</div>
+ <div class="jours" id="jours"></div></div>
+<div class="sc card" id="s3"><div class="lab"><b>Par département</b><span>du 24 au 30 déc.</span></div><div id="cles"></div></div>
+<div class="sc card" id="s4"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#FF6B2C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Reprise · annonce du 28 décembre</span>
+ <h3>Garage automobile, six salariés</h3><div class="ville">Chambéry</div>
+ <div class="jauge"><div class="barre"><i id="jg"></i></div><b><span id="nt">58</span><small> sur 100</small></b></div>
+ <div class="pq">Pourquoi maintenant</div>
+ <div class="rs" id="r1"><i></i><span>Fonds repris, annonce publiée au BODACC le 28&nbsp;décembre</span></div>
+ <div class="rs" id="r2"><i class="n"></i><span>Ressemble à vos clients : garage, six salariés</span></div>
+ <div id="bulle"><small>Sur place, la première question</small>« Qu’avez-vous gardé de l’ancien propriétaire ? »</div></div>
+<div id="fin"><div id="logo"></div><div id="cta"><div class="a">Demander une <span style="position:relative">démo<u id="ctau"></u></span></div><div class="b">kali-sales.fr</div></div></div>
+<svg id="serrure" viewBox="0 0 1080 1920" preserveAspectRatio="none"><defs><mask id="m"><rect width="1080" height="1920" fill="#fff"/><g id="trou" fill="#000"><circle cx="0" cy="-40" r="60"/><path d="M-34 -10 L34 -10 L58 120 L-58 120 Z"/></g></mask></defs><rect id="noir" width="1080" height="1920" fill="#0B0B0B" mask="url(#m)" opacity="0"/></svg>
+<div id="cap"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, oc=x=>1-Math.pow(1-x,3);
+const prog=(t,a,d)=>cl((t-a)/d);
+const fr=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u202F');
+fetch('logo.svg').then(r=>r.text()).then(s=>document.getElementById('logo').innerHTML=s);
+const JOURS=[["24 déc.",234],["26 déc.",83],["28 déc.",204],["30 déc.",158]];
+const DEP=[["Paris",44],["Rhône",28],["Var",27],["Bouches-du-Rhône",25],["Nord",22]];
+document.getElementById('jours').innerHTML=JOURS.map(([j,v],i)=>`<div class="jo" id="j${i}"><span>${j}</span><b>${v}</b></div>`).join('');
+document.getElementById('cles').innerHTML=DEP.map(([d,v],i)=>`<div class="cle ${i?'':'un'}" id="k${i}"><div class="t"><i></i></div><div><div class="d">${d}</div><div class="r"><div class="tige" id="tg${i}"></div><b>${v}</b></div></div></div>`).join('');
+const CAPS=[
+ [0.3,3.0,"Le fonds a changé de *mains*."],
+ [3.6,5.4,"679 ventes et cessions de *fonds*."],
+ [5.6,7.2,"Du 24 au 30 *décembre*."],
+ [7.8,9.5,"Paris en tête, avec *44*."],
+ [9.7,11.2,"Puis le Rhône et le *Var*."],
+ [11.8,13.5,"La reprise fait monter la *note*."],
+ [13.7,15.3,"La raison et la date, sur la *fiche*."],
+ [15.6,17.3,"Sur place, une seule *question*."]
+];
+function setCap(t){
+ let html='';
+ for(const [a,b,txt] of CAPS){
+  if(t<a||t>b+.3) continue;
+  const ws=txt.split(' '), out=cl((t-b)/.3);
+  html=ws.map((w,i)=>{
+   const p=oc(prog(t,a+i*.08,.24)), key=w.includes('*'), word=w.replace(/\*/g,''), m=word.match(/^(.*?)([.,:]?)$/);
+   const u=key?`<u style="width:${100*oc(prog(t,a+ws.length*.08+.08,.4))}%"></u>`:'';
+   return `<span style="opacity:${p*(1-out)};transform:translateY(${(1-p)*16}px)"><span style="position:relative">${m[1]}${u}</span>${m[2]}</span>`;
+  }).join(' ');
+ }
+ document.getElementById('cap').innerHTML=html;
+}
+// Les plans pivotent comme une clé : ils entrent d'un quart de tour léger et sortent en continuant le geste.
+function plan(id,t,a,b){
+ const el=document.getElementById(id), pin=io(prog(t,a,.6)), pout=io(prog(t,b-.5,.5));
+ el.style.opacity=pin*(1-pout);
+ el.style.transform=`translate(-50%,-50%) rotate(${(1-pin)*-14 + pout*14}deg) scale(${.94+.06*pin-.04*pout})`;
+}
+function render(t){
+ // 1. la pancarte se retourne
+ plan('s1',t,-1,3.5);
+ const fl=io(prog(t,1.0,.9)), P=document.getElementById('pancarte');
+ document.getElementById('av').style.transform=`rotateY(${fl*180}deg)`;
+ document.getElementById('ar').style.transform=`rotateY(${180+fl*180}deg)`;
+ P.style.transform=`rotate(${Math.sin(t*2.2)*2*(1-cl(t/3))}deg)`;
+ // 2. le compteur monte, les jours s'allument
+ plan('s2',t,3.2,7.7);
+ const c=oc(prog(t,3.6,2.2)); document.getElementById('n2').textContent=fr(Math.round(679*c));
+ let cum=0; JOURS.forEach(([j,v],i)=>{cum+=v; const on=679*c>=cum-1, E=document.getElementById('j'+i); E.className='jo'+(on?' on':''); E.style.transform=`translateY(${on?-4:0}px)`;});
+ // 3. les clés s'allongent
+ plan('s3',t,7.4,11.7);
+ DEP.forEach(([d,v],i)=>{const q=oc(prog(t,7.9+i*.22,.7)), K=document.getElementById('k'+i); K.style.opacity=cl(q*2); document.getElementById('tg'+i).style.width=(q*78*v/44)+'%';});
+ // 4. la fiche : la note monte, les raisons, la question
+ plan('s4',t,11.4,17.6);
+ const n=oc(prog(t,12.1,1.2)), note=Math.round(58+26*n);
+ document.getElementById('nt').textContent=note; document.getElementById('nt').style.color=n>.98?'#FF6B2C':'#0B0B0B';
+ document.getElementById('jg').style.width=note+'%';
+ ['r1','r2'].forEach((id,i)=>{const q=oc(prog(t,13.6+i*.35,.45)), E=document.getElementById(id); E.style.opacity=q; E.style.transform=`translateY(${(1-q)*14}px)`;});
+ const bq=oc(prog(t,15.4,.5)), Bu=document.getElementById('bulle'); Bu.style.opacity=bq; Bu.style.transform=`translateY(${(1-bq)*20}px) scale(${.97+.03*bq})`;
+ // la fin : le trou de serrure se ferme sur le noir, puis s'ouvre sur le logo
+ const ferme=io(prog(t,17.4,.7)), ouvre=io(prog(t,18.4,.8));
+ let s; if(t<18.4) s=26*(1-ferme)+0.0001; else s=0.0001+28*ouvre;
+ document.getElementById('trou').setAttribute('transform',`translate(540 960) scale(${s}) rotate(${t<18.4?ferme*-12:(1-ouvre)*12})`);
+ document.getElementById('noir').setAttribute('opacity',t>17.4?1:0);
+ document.getElementById('fin').style.opacity=t>=18.4?1:0;
+ const lg=oc(prog(t,18.8,.6)), L=document.getElementById('logo'); L.style.opacity=lg; L.style.transform=`translate(-50%,-50%) scale(${.95+.05*lg})`;
+ const ct=oc(prog(t,19.25,.6)), C=document.getElementById('cta'); C.style.opacity=ct; C.style.transform=`translateY(${(1-ct)*22}px)`;
+ document.getElementById('ctau').style.width=100*oc(prog(t,19.7,.5))+'%';
+ setCap(t);
+}
+window.render=render;
+</script>
+</body></html>

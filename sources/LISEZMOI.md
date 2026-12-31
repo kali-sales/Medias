@@ -52,3 +52,22 @@
 - Musiques : `video/musique-registres-noel.py` (la majeur, 104 à la noire, la, do dièse mineur, fa dièse mineur, ré ; boîte
   à musique et orgue doux) et `video/musique-barrage.py` (do majeur, 86 à la noire en croches balancées, ré mineur 7,
   sol 7, do majeur 7, la 7 ; piano, contrebasse en marche, balais), posées à -14 LUFS par `video/assembler.py`.
+
+## Semaine du 4 janvier 2027
+
+- `visuels/plombiers-code-naf-2025.html` (Les coulisses, humour : le même filtre « Plombiers 43.22A » plein fin décembre,
+  vide début janvier, une touffe d'herbe sèche dessinée en code qui traverse l'écran ; la fiche kali aux deux codes ;
+  codes de l'Insee, NAF 2025) et `visuels/cessions-679-cles.html` (Le secteur a bougé : 679 ventes et cessions de fonds du
+  24 au 30 décembre, un trousseau dont chaque clé est un département ; chiffres du catalogue kali lus le 31 décembre).
+  Capture : `visuels/capture.py`.
+- `video/cessions-anim.html` (Short « 679 fonds ont changé de mains », 20,5 s, vertical seul : la pancarte qui se retourne,
+  le compteur et ses jours de parution, les clés par département, une fiche fictive dont la note monte avec la reprise ;
+  plans qui pivotent comme une clé ; fin en trou de serrure qui se ferme sur le noir puis s'ouvre sur le logo) et
+  `video/tout-autour-anim.html` (« Une heure devant vous, tout autour », 23,5 s, paysage et vertical : le rendez-vous
+  annulé, la Carte et « Tout autour », l'anneau de 500 m, la cible en couleur et le reste en gris, les « + », la tournée à
+  pied ; plans qui glissent comme une carte qu'on fait défiler ; fin en épingle de carte qui couvre l'écran et s'ouvre en
+  rond sur le logo). Rendu : `video/rendu-page.py`.
+- Musiques : `video/musique-cessions.py` (mi bémol majeur, 108 à la noire, mi bémol, do mineur, la bémol, si bémol ;
+  vibraphone FM et cordes douces) et `video/musique-autour.py` (sol majeur, 120 à la noire, sol, mi mineur, do, ré ; piano
+  en contretemps, basse pincée, balais ; la marche démarre au bouton « Tout autour »), posées à -14 LUFS par
+  `video/assembler.py`.

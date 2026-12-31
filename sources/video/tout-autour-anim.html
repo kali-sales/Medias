@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo « Une heure devant vous, tout autour » (semaine du 4 janvier 2027, Dans kali : « Tout autour »). Paysage
+     1920 × 1080 ; vertical avec body.v. 23,5 s, rendue image par image : render(t). Exemple fictif, aucune vraie entreprise.
+     Ce que la vidéo montre suit le journal des versions de kali (0.115.0, en production) et l'aide du site
+     (kali-sales.fr/aide, « Composer une tournée ») : en haut de la Carte, « Tout autour » montre toutes les entreprises à
+     500 m, 1, 2 ou 5 km, tous les métiers ; la cible garde sa couleur et sa note, les autres en gris ; « Au moins un
+     salarié » posé d'office ; au téléphone, le « + » de chaque carte compose la tournée ; la tournée à pied
+     (kali-sales.fr/fonctionnalites/tournee). Plans qui glissent comme une carte qu'on fait défiler ; fin en épingle de carte
+     qui grandit jusqu'à couvrir l'écran, puis s'ouvre sur le logo. -->
+<style>
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:J;src:url(../fonts/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../fonts/geist-sans-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:#FFFFFF;color:#0B0B0B;font-family:G}
+body{--W:1920px;--H:1080px;--cy:420px;--cardW:1080px;--u:1.15;--capY:870px;--cap:52px}
+body.v{--W:1080px;--H:1920px;--cy:800px;--cardW:960px;--u:1.32;--capY:1480px;--cap:60px}
+.sc{position:absolute;left:50%;top:var(--cy);width:var(--cardW);transform:translate(-50%,-50%);opacity:0}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:calc(28px*var(--u));padding:calc(32px*var(--u));box-shadow:0 24px 60px rgba(11,11,11,.10)}
+.lab{display:flex;justify-content:space-between;align-items:center;font:500 calc(22px*var(--u)) G;color:#626262}
+.lab b{color:#0B0B0B;font:700 calc(26px*var(--u)) J}
+/* 1. le rendez-vous annulé */
+#s1{width:calc(var(--cardW)*.78)}
+#heure{font:800 calc(150px*var(--u))/1 J;letter-spacing:-.04em;text-align:center;font-variant-numeric:tabular-nums}
+#jour{font:500 calc(28px*var(--u)) G;color:#626262;text-align:center;margin-top:8px}
+.notif{margin-top:calc(34px*var(--u));display:flex;gap:calc(18px*var(--u));align-items:center;border-radius:calc(24px*var(--u));background:#F7F7F7;padding:calc(22px*var(--u)) calc(24px*var(--u))}
+.notif .ic{flex:none;width:calc(58px*var(--u));height:calc(58px*var(--u));border-radius:calc(16px*var(--u));background:#0B0B0B;display:grid;place-items:center}
+.notif .ic svg{width:55%;height:55%}
+.notif b{display:block;font:700 calc(28px*var(--u))/1.2 J}
+.notif span{font:500 calc(22px*var(--u)) G;color:#626262}
+.notif s{text-decoration-color:#FF6B2C;text-decoration-thickness:.12em}
+/* 2 et 3. la carte */
+.barre{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:calc(16px*var(--u));flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;gap:10px;font:700 calc(22px*var(--u)) G;border-radius:999px;padding:calc(10px*var(--u)) calc(18px*var(--u));border:1px solid #E5E5E5}
+.bt svg{width:1.1em;height:1.1em}
+.bt.on{background:#0B0B0B;color:#fff;border-color:#0B0B0B}
+.seg{display:inline-flex;border-radius:999px;background:#F2F2F2;padding:4px}
+.seg span{font:700 calc(20px*var(--u)) G;padding:calc(8px*var(--u)) calc(14px*var(--u));border-radius:999px;color:#626262}
+.seg span.on{background:#fff;color:#0B0B0B;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#carte{display:block;width:100%;height:auto;margin-top:calc(16px*var(--u));border-radius:calc(20px*var(--u));background:#F4F4F2}
+.info{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:calc(14px*var(--u));font:500 calc(22px*var(--u)) G;color:#626262}
+.info b{color:#0B0B0B;font:700 calc(24px*var(--u)) J}
+.coche{display:inline-flex;align-items:center;gap:8px;font:700 calc(20px*var(--u)) G;color:#0B0B0B;background:#FFF6E0;border-radius:999px;padding:calc(8px*var(--u)) calc(14px*var(--u))}
+.coche svg{width:1em;height:1em}
+/* 4. les cartes et leur + */
+.ent{display:flex;align-items:center;gap:calc(18px*var(--u));padding:calc(18px*var(--u)) calc(20px*var(--u));border-radius:calc(20px*var(--u));background:#F7F7F7;margin-top:calc(12px*var(--u))}
+.ent .sc2{flex:none;width:calc(70px*var(--u));height:calc(70px*var(--u));border-radius:50%;border:calc(5px*var(--u)) solid #FF6B2C;display:grid;place-items:center;font:800 calc(26px*var(--u)) J}
+.ent .nm{flex:1;font:700 calc(27px*var(--u))/1.2 J}
+.ent .nm small{display:block;font:500 calc(21px*var(--u)) G;color:#626262;margin-top:4px}
+.plus{flex:none;width:calc(62px*var(--u));height:calc(62px*var(--u));border-radius:50%;border:2px solid #0B0B0B;display:grid;place-items:center}
+.plus svg{width:50%;height:50%}
+.plus.ok{background:#0B0B0B}
+#compte{font:700 calc(24px*var(--u)) J;background:#0B0B0B;color:#fff;border-radius:999px;padding:calc(8px*var(--u)) calc(16px*var(--u))}
+/* 5. la tournée à pied */
+.arr{display:grid;grid-template-columns:calc(56px*var(--u)) 1fr auto;align-items:center;gap:calc(18px*var(--u));padding:calc(16px*var(--u)) 0;border-top:1px solid #F0F0F0}
+.arr:first-of-type{margin-top:calc(14px*var(--u))}
+.arr .no{width:calc(56px*var(--u));height:calc(56px*var(--u));border-radius:50%;background:#0B0B0B;color:#fff;display:grid;place-items:center;font:800 calc(26px*var(--u)) J}
+.arr .nm{font:700 calc(27px*var(--u))/1.2 J}.arr .nm small{display:block;font:500 calc(21px*var(--u)) G;color:#626262;margin-top:4px}
+.arr .pd{font:700 calc(22px*var(--u)) G;display:flex;align-items:center;gap:8px;color:#404040}
+.arr .pd svg{width:1.1em;height:1.1em}
+#cap{position:absolute;left:6%;right:6%;top:var(--capY);text-align:center;font:700 var(--cap)/1.2 J;letter-spacing:-.01em}
+#cap>span{display:inline-block;margin:0 .13em;position:relative}
+#cap u{position:absolute;left:0;bottom:-.08em;height:.12em;border-radius:.06em;background:#FFC24B}
+/* la fin : une épingle de carte */
+#epingle{position:absolute;left:50%;top:50%;width:200px;height:260px;margin:-200px 0 0 -100px;transform-origin:50% 76.9%;z-index:3;pointer-events:none;transform:scale(0)}
+#fin{position:absolute;inset:0;background:#fff;z-index:4;clip-path:circle(0% at 50% 50%)}
+#logo{position:absolute;left:50%;top:42%;width:calc(800px*var(--u));transform:translate(-50%,-50%);opacity:0}
+body.v #logo{width:820px;top:44%}
+#logo svg{width:100%;height:auto;display:block}
+#cta{position:absolute;left:0;right:0;top:calc(42% + 130px);text-align:center;opacity:0}
+body.v #cta{top:calc(44% + 160px)}
+#cta .a{font:700 calc(48px*var(--u)) J;position:relative;display:inline-block}
+#cta .a u{position:absolute;left:0;bottom:-.06em;height:.12em;border-radius:.06em;background:#FFC24B}
+#cta .b{font:500 calc(30px*var(--u)) G;color:#626262;margin-top:18px}
+</style></head><body>
+<div class="sc card" id="s1"><div id="heure">14:05</div><div id="jour">jeudi · Metz, centre-ville</div>
+ <div class="notif"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9.5 14.5l5 5M14.5 14.5l-5 5"/></svg></div>
+ <div><b>Rendez-vous annulé</b><span><s>14 h 30 · Imprimerie, zone nord</s> · reporté</span></div></div></div>
+<div class="sc card" id="s2"><div class="lab"><b>Carte</b><span id="ou">Où regarder : autour de vous</span></div>
+ <div class="barre"><span class="bt" id="ta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>Tout autour</span>
+ <span class="seg" id="seg"><span class="on">500 m</span><span>1 km</span><span>2 km</span><span>5 km</span></span></div>
+ <svg id="carte" viewBox="0 0 1000 480"></svg>
+ <div class="info"><span id="cpt">&nbsp;</span><span class="coche" id="co"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>Au moins un salarié</span></div></div>
+<div class="sc card" id="s4"><div class="lab"><b>Dans votre cible, à 500 m</b><span id="compte">Tournée · 0 arrêt</span></div><div id="ents"></div></div>
+<div class="sc card" id="s5"><div class="lab"><b>Tournée à pied</b><span>départ 14 h 10 · 3 arrêts</span></div><div id="arrs"></div></div>
+<svg id="epingle" viewBox="0 0 200 260"><path d="M100 0C45 0 0 45 0 100c0 70 100 160 100 160s100-90 100-160C200 45 155 0 100 0z" fill="#0B0B0B"/><circle cx="100" cy="100" r="38" fill="#FF6B2C"/></svg>
+<div id="fin"><div id="logo"></div><div id="cta"><div class="a">Demander une <span style="position:relative">démo<u id="ctau"></u></span></div><div class="b">kali-sales.fr</div></div></div>
+<div id="cap"></div>
+<script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, oc=x=>1-Math.pow(1-x,3);
+const prog=(t,a,d)=>cl((t-a)/d);
+const N='\u00A0';
+fetch('logo.svg').then(r=>r.text()).then(s=>document.getElementById('logo').innerHTML=s);
+// la carte : un quartier dessiné (rues grises, une diagonale, une place), « vous » au centre
+const CX=500, CY=240, R500=200;
+let g=19; const rnd=()=>(g=(g*16807)%2147483647)/2147483647;
+let m='<rect width="1000" height="480" fill="#F4F4F2"/>';
+[60,170,300,410].forEach(y=>m+=`<path d="M0 ${y}H1000" stroke="#fff" stroke-width="${y===300?22:14}"/>`);
+[90,240,380,560,700,860].forEach(x=>m+=`<path d="M${x} 0V480" stroke="#fff" stroke-width="${x===560?22:14}"/>`);
+m+='<path d="M0 470L1000 20" stroke="#fff" stroke-width="18"/><circle cx="640" cy="120" r="46" fill="#E4EDE0"/>';
+m+=`<circle id="anneau" cx="${CX}" cy="${CY}" r="0" fill="rgba(255,194,75,.12)" stroke="#FF6B2C" stroke-width="3" stroke-dasharray="10 8"/>`;
+const P=[[420,150],[590,190],[455,300],[610,320],[380,250],[545,395]]; // les entreprises : 6 dans la cible (couleur et note), 32 autres en gris
+while(P.length<38){const a=rnd()*6.283, r=40+rnd()*(R500-50); P.push([CX+r*Math.cos(a), CY+r*Math.sin(a)*.95]);}
+const NOTES=[82,76,71,68,64,61];
+[...P.keys()].reverse().forEach(i=>{ const [x,y]=P[i]; // les gris d'abord, la cible par-dessus
+ const c=i<6; m+=`<g class="pt" id="p${i}" opacity="0"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${c?14:9}" fill="${c?'#FF6B2C':'#BDBDBD'}" stroke="#fff" stroke-width="3"/>`+
+ (c?`<g transform="translate(${(x+18).toFixed(1)} ${(y-30).toFixed(1)})"><rect width="46" height="28" rx="8" fill="#0B0B0B"/><text x="23" y="20" text-anchor="middle" font-family="J" font-weight="800" font-size="18" fill="#fff">${NOTES[i]}</text></g>`:'')+'</g>';
+});
+m+=`<path id="trajet" d="" fill="none" stroke="#0B0B0B" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>`;
+m+=`<circle cx="${CX}" cy="${CY}" r="16" fill="#0B0B0B" stroke="#fff" stroke-width="5"/>`;
+document.getElementById('carte').innerHTML=m;
+const ENTS=[["Agence immobilière","cinq salariés · 240 m",82],["Opticien","trois salariés · 310 m",76],["Atelier de reprographie","sept salariés · 450 m",71]];
+const plusI='<svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const okI='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>';
+document.getElementById('ents').innerHTML=ENTS.map(([n,s,v],i)=>`<div class="ent" id="e${i}"><div class="sc2">${v}</div><div class="nm">${n}<small>${s}</small></div><div class="plus" id="pl${i}">${plusI}</div></div>`).join('');
+const pied='<svg viewBox="0 0 24 24" fill="none" stroke="#404040" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l3-4 4 2 2 3M11 8l-1 5"/></svg>';
+const ORDRE=[["Opticien","trois salariés","3 min"],["Agence immobilière","cinq salariés","4 min"],["Atelier de reprographie","sept salariés","5 min"]];
+document.getElementById('arrs').innerHTML=ORDRE.map(([n,r,d],i)=>`<div class="arr" id="a${i}"><div class="no">${i+1}</div><div class="nm">${n}<small>${r}</small></div><div class="pd">${pied}${d}</div></div>`).join('');
+const CAPS=[
+ [0.3,2.0,"14 h 05, rendez-vous *annulé*."],
+ [2.2,3.9,"Une heure devant *vous*."],
+ [4.4,6.3,`Sur la Carte, «${N}Tout *autour*${N}».`],
+ [6.5,8.5,`Tout ce qui est à *500${N}m*.`],
+ [9.0,10.9,"Votre cible garde sa *couleur*."],
+ [11.1,13.0,"Le reste passe en *gris*."],
+ [13.6,15.4,`Un «${N}+${N}» par *arrêt*.`],
+ [15.6,17.4,"La tournée se compose en *marchant*."],
+ [17.9,19.7,"À pied, dans le bon *ordre*."],
+ [19.9,21.2,"Une heure *utile*."]
+];
+function setCap(t){
+ let html='';
+ for(const [a,b,txt] of CAPS){
+  if(t<a||t>b+.3) continue;
+  const ws=txt.split(' '), out=cl((t-b)/.3);
+  html=ws.map((w,i)=>{
+   const p=oc(prog(t,a+i*.08,.24)), key=w.includes('*'), word=w.replace(/\*/g,''), mm=word.match(/^(.*?)([.,:]?)$/);
+   const u=key?`<u style="width:${100*oc(prog(t,a+ws.length*.08+.08,.4))}%"></u>`:'';
+   return `<span style="opacity:${p*(1-out)};transform:translateX(${(1-p)*-18}px)"><span style="position:relative">${mm[1].replace('*','')}${u}</span>${mm[2]}</span>`;
+  }).join(' ');
+ }
+ document.getElementById('cap').innerHTML=html;
+}
+// Les plans glissent vers le haut, comme une carte qu'on fait défiler du doigt.
+function plan(id,t,a,b){
+ const el=document.getElementById(id), pin=io(prog(t,a,.6)), pout=io(prog(t,b-.5,.5));
+ el.style.opacity=pin*(1-pout);
+ el.style.transform=`translate(-50%,calc(-50% + ${(1-pin)*140 - pout*140}px))`;
+}
+function render(t){
+ // 1. 14:05, le rendez-vous tombe
+ plan('s1',t,-1,4.3);
+ const nq=oc(prog(t,0.9,.5)), Nf=document.querySelector('#s1 .notif'); Nf.style.opacity=nq; Nf.style.transform=`translateY(${(1-nq)*-30}px)`;
+ // 2 et 3. la carte, « Tout autour », l'anneau, les points
+ plan('s2',t,4.0,13.5);
+ const on=t>5.0, TA=document.getElementById('ta'); TA.className='bt'+(on?' on':''); TA.style.transform=`scale(${1-.06*Math.sin(Math.PI*prog(t,4.85,.3))})`;
+ document.getElementById('seg').style.opacity=.35+.65*oc(prog(t,5.2,.4));
+ document.getElementById('anneau').setAttribute('r',R500*oc(prog(t,6.0,1.1)));
+ P.forEach((p,i)=>{const d=i<6?8.9+i*.18:9.3+(i-6)*.05; document.getElementById('p'+i).setAttribute('opacity',oc(prog(t,d,.3))*(i<6?1:(t>11.0?.55+.45*(1-prog(t,11,.6)):1)));});
+ const nb=Math.round(38*oc(prog(t,9.2,1.8)));
+ document.getElementById('cpt').innerHTML=t<8.9?'&nbsp;':`<b>${nb} entreprises</b> à 500${N}m · ${Math.min(6,Math.round(6*oc(prog(t,8.9,1.1))))} dans votre cible`;
+ const cq=oc(prog(t,11.3,.4)), CO=document.getElementById('co'); CO.style.opacity=cq; CO.style.transform=`scale(${.9+.1*cq})`;
+ // 4. un « + » par arrêt
+ plan('s4',t,13.3,17.9);
+ let n=0; ENTS.forEach((e,i)=>{const q=oc(prog(t,13.6+i*.15,.4)), E=document.getElementById('e'+i); E.style.opacity=q; E.style.transform=`translateY(${(1-q)*16}px)`;
+  const tap=14.6+i*.9, ok=t>tap, Pl=document.getElementById('pl'+i); Pl.className='plus'+(ok?' ok':''); Pl.innerHTML=ok?okI:plusI; Pl.style.transform=`scale(${1+.18*Math.sin(Math.PI*prog(t,tap,.3))})`; if(ok)n++;});
+ document.getElementById('compte').textContent=`Tournée · ${n} arrêt${n>1?'s':''}`;
+ // 5. la tournée à pied, dans l'ordre
+ plan('s5',t,17.7,21.3);
+ ORDRE.forEach((a,i)=>{const q=oc(prog(t,18.1+i*.35,.45)), E=document.getElementById('a'+i); E.style.opacity=q; E.style.transform=`translateX(${(1-q)*-24}px)`;});
+ // la fin : l'épingle tombe, grandit jusqu'à couvrir l'écran, puis son rond s'ouvre sur le logo
+ const ep=document.getElementById('epingle'), d=oc(prog(t,21.0,.35)), gr=io(prog(t,21.4,.6));
+ ep.style.transform=`translateY(${(1-d)*-260}px) scale(${t<21.0?0:(.9*d+gr*24)})`;
+ const ou=io(prog(t,22.0,.6)); document.getElementById('fin').style.clipPath=`circle(${ou*80}% at 50% 50%)`;
+ const lg=oc(prog(t,22.3,.6)), L=document.getElementById('logo'); L.style.opacity=lg; L.style.transform=`translate(-50%,-50%) scale(${.96+.04*lg})`;
+ const ct=oc(prog(t,22.7,.5)), C=document.getElementById('cta'); C.style.opacity=ct; C.style.transform=`translateY(${(1-ct)*22}px)`;
+ document.getElementById('ctau').style.width=100*oc(prog(t,23.0,.4))+'%';
+ setCap(t);
+}
+window.render=render;
+</script>
+</body></html>
